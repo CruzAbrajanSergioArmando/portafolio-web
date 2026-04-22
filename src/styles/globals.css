@@ -1,4 +1,4 @@
-/* src/styles/globals.css */
+/* src/styles/globals.css — Design System */
 
 @tailwind base;
 @tailwind components;
@@ -6,57 +6,138 @@
 
 @layer base {
   :root {
-    --transition-duration: 300ms;
+    --transition-speed: 300ms;
+    --gradient-accent: linear-gradient(135deg, #06B6D4, #8B5CF6);
+    --gradient-accent-hover: linear-gradient(135deg, #22D3EE, #A78BFA);
+    --gradient-bg-subtle: radial-gradient(ellipse at top, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300;
+    @apply bg-navy-950 text-gray-200 min-h-screen flex flex-col font-sans antialiased;
+    background-image: var(--gradient-bg-subtle);
+    background-attachment: fixed;
   }
 
-  header {
-    @apply fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm;
+  /* Selection color */
+  ::selection {
+    @apply bg-accent/30 text-white;
   }
 
-  footer {
-    @apply bg-background-footer;
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent/50;
   }
 }
 
 @layer components {
-  .section-scroll {
-    @apply scroll-mt-16;
-  }
-
-  .nav-link {
-    @apply hover:text-primary transition-colors duration-300;
-  }
-
-  .icon-button {
-    @apply text-primary focus:outline-none hover:scale-110 active:scale-90 transition-transform;
-  }
-
+  /* ── Layout ── */
   .container-base {
-    @apply container mx-auto p-4;
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Utilidades para secciones */
-  .section-base {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-24;
-  }
-
-  .section-fullscreen {
-    @apply min-h-[calc(100vh-4rem)] grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-8 scroll-mt-16;
+  /* ── Typography ── */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
   }
 
   .section-heading {
-    @apply text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100;
+    @apply text-4xl md:text-5xl font-bold mb-6 text-white;
+  }
+
+  .section-subheading {
+    @apply text-lg md:text-xl text-gray-400 max-w-2xl;
   }
 
   .section-lead {
-    @apply text-lg text-gray-600 dark:text-gray-300;
+    @apply text-lg text-gray-400 leading-relaxed;
   }
 
-  .tesseract-wrap {
-    @apply flex justify-center;
+  /* ── Navigation ── */
+  .nav-link {
+    @apply text-gray-300 hover:text-accent transition-colors duration-300 relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-white transition-all duration-300;
+    background-image: var(--gradient-accent);
+    background-size: 200% 200%;
+  }
+
+  .btn-primary:hover {
+    @apply shadow-lg shadow-accent/25 scale-105;
+    background-image: var(--gradient-accent-hover);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-gray-300
+           border border-navy-600 hover:border-accent/50 hover:text-accent
+           transition-all duration-300 hover:shadow-lg hover:shadow-accent/10;
+  }
+
+  /* ── Cards ── */
+  .glass-card {
+    @apply bg-navy-800/50 backdrop-blur-md border border-navy-700/50 rounded-xl
+           transition-all duration-500;
+  }
+
+  .glass-card:hover {
+    @apply border-accent/30 shadow-xl shadow-accent/5;
+  }
+
+  /* ── Section utilities ── */
+  .section-base {
+    @apply py-24 scroll-mt-20;
+  }
+
+  .section-fullscreen {
+    @apply min-h-[calc(100vh-4rem)] flex flex-col md:flex-row items-center gap-8 md:gap-12 py-12 md:py-0 scroll-mt-20;
+  }
+
+  /* ── Icon button ── */
+  .icon-button {
+    @apply text-gray-400 hover:text-accent focus:outline-none
+           hover:scale-110 active:scale-90 transition-all duration-300;
+  }
+
+  /* ── Decorative ── */
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute -inset-0.5 rounded-full opacity-75;
+    background: var(--gradient-accent);
+    filter: blur(4px);
+    z-index: -1;
+  }
+
+  /* ── Tag/Badge ── */
+  .tag {
+    @apply px-3 py-1 text-xs font-medium rounded-full bg-accent/10 text-accent border border-accent/20;
   }
 }

@@ -8,13 +8,35 @@ import Footer from '../components/Footer.astro';
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark light">
-    <title>Portafolio | Sergio Cruz</title>
-    <meta name="description" content="Portafolio de Sergio Cruz, desarrollador y estudiante de Matemáticas Aplicadas y Computación.">
-    <link rel="icon" href="/favicon.svg">
+    <meta name="color-scheme" content="dark">
+
+    <!-- SEO -->
+    <title>Sergio Cruz — Desarrollador Fullstack</title>
+    <meta name="description" content="Portafolio de Sergio Cruz. Desarrollador Fullstack con formación en Matemáticas Aplicadas y Computación. Creo software con lógica, diseño y eficiencia.">
+    <meta name="author" content="Sergio Armando Cruz Abraján">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sergio Cruz — Desarrollador Fullstack">
+    <meta property="og:description" content="Desarrollador Fullstack con formación en Matemáticas Aplicadas. Creo software con lógica, diseño y eficiencia.">
+    <meta property="og:url" content="https://sergiocruz.dev">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sergio Cruz — Desarrollador Fullstack">
+    <meta name="twitter:description" content="Desarrollador Fullstack con formación en Matemáticas Aplicadas. Creo software con lógica, diseño y eficiencia.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- Fonts: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   </head>
 
-  <body class="dark:text-gray-100">
+  <body>
     <Header client:load />
     <main class="flex-grow pt-16">
       <slot />
