@@ -1,0 +1,337 @@
+---
+import { nav } from '../../config/nav';
+import { site } from '../../config/site';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+---
+
+<header class="fixed inset-x-0 top-0 z-50">
+  <div
+    id="scroll-progress"
+    class="absolute inset-x-0 top-0 z-20 h-[2px] origin-left bg-acid"
+    style="transform: scaleX(0)"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div id="header-bar" class="header-bar relative z-10">
+    <div class="container-wide flex h-16 items-center justify-between gap-6 lg:h-20">
+      <a href="/#inicio" class="group flex items-center gap-3" aria-label="Sergio Cruz — ir al inicio">
+        <span
+          class="relative grid size-9 place-items-center border border-line/80 bg-ink-900/60 transition-colors group-hover:border-acid/60"
+        >
+          <span
+            class="font-display text-xl italic leading-none text-paper transition-colors group-hover:text-acid"
+          >
+            s
+          </span>
+          <span class="absolute -right-1 -top-1 size-1.5 bg-acid"></span>
+        </span>
+        <span class="hidden leading-tight sm:block">
+          <span class="block text-[13px] font-medium tracking-tight text-paper"> Sergio Cruz </span>
+          <span class="block font-mono text-[11px] uppercase tracking-[0.18em] text-fog">
+            Fullstack developer
+          </span>
+        </span>
+      </a>
+
+      <nav id="main-nav" aria-label="Navegación principal" class="relative hidden items-center gap-1 lg:flex">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              data-nav-link={item.href.replace('/#', '')}
+              class="nav-link relative px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fog transition-colors duration-300 hover:text-paper"
+            >
+              <span class="mr-1.5 text-fog/80">{item.index}</span>
+              {item.label}
+            </a>
+          ))
+        }
+        <span id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="/#contacto" class="btn btn-acid btn-sm hidden sm:inline-flex">
+          Hablemos
+          <ArrowIcon />
+        </a>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          class="relative grid size-10 place-items-center border border-line bg-ink/60 text-paper transition-colors hover:border-acid/60 hover:text-acid lg:hidden"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+        >
+          <span class="burger relative block h-3 w-5" aria-hidden="true">
+            <span class="burger-line burger-top"></span>
+            <span class="burger-line burger-bottom"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="menu-movil"
+    inert
+    class="fixed inset-0 z-0 flex flex-col bg-ink-950/[0.98] pt-20 backdrop-blur-2xl lg:hidden"
+  >
+    <nav aria-label="Menú móvil" class="container-wide flex flex-1 flex-col justify-center py-8">
+      <ul class="divide-y divide-line/70 border-y border-line/70">
+        {
+          nav.map((item, index) => (
+            <li class="menu-item" style={`--menu-delay:${50 + index * 50}ms`}>
+              <a
+                href={item.href}
+                data-menu-link
+                class="group flex items-baseline justify-between py-4"
+              >
+                <span class="flex items-baseline gap-4">
+                  <span class="font-mono text-[11px] text-acid">{item.index}</span>
+                  <span class="font-display text-4xl text-paper transition-colors group-hover:text-acid">
+                    {item.label}
+                  </span>
+                </span>
+                <ArrowIcon class="size-4 text-fog transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 space-y-4">
+        <a
+          href={`mailto:${site.email}`}
+          class="block font-mono text-[11px] text-fog transition-colors hover:text-acid"
+        >
+          {site.email}
+        </a>
+        <div class="flex gap-5">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[11px] uppercase tracking-[0.18em] text-fog transition-colors hover:text-acid"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[11px] uppercase tracking-[0.18em] text-fog transition-colors hover:text-acid"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 0;
+    background: #d9ff57;
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .burger-line {
+    position: absolute;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transition:
+      top 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .burger-top {
+    top: 0;
+  }
+
+  .burger-bottom {
+    top: 12px;
+  }
+
+  #menu-toggle[aria-expanded='true'] .burger-top {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+
+  #menu-toggle[aria-expanded='true'] .burger-bottom {
+    top: 6px;
+    transform: rotate(-45deg);
+  }
+
+  #menu-movil {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  #menu-movil.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #menu-movil.is-open .menu-item {
+    animation: menu-item-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--menu-delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #menu-movil.is-open .menu-item {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck — script vanilla de cliente (Astro lo bundlea sin tipos)
+  const bar = document.getElementById('header-bar');
+  const progressEl = document.getElementById('scroll-progress');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu-movil');
+  const indicator = document.getElementById('nav-indicator');
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = window.scrollY;
+      bar?.classList.toggle('is-scrolled', y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(y / max, 1) : 0;
+      if (progressEl) progressEl.style.transform = `scaleX(${ratio})`;
+    });
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function moveIndicator(link) {
+    if (!indicator || !link) return;
+    indicator.style.width = `${link.offsetWidth}px`;
+    indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+    indicator.style.opacity = '1';
+    navLinks.forEach((l) => {
+      const active = l === link;
+      l.classList.toggle('text-paper', active);
+      const idx = l.querySelector('span');
+      if (idx) idx.classList.toggle('text-acid', active);
+    });
+  }
+
+  function setActive(id) {
+    const link = navLinks.find((l) => l.getAttribute('data-nav-link') === id);
+    if (link) moveIndicator(link);
+  }
+
+  if ('IntersectionObserver' in window && navLinks.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-42% 0px -52% 0px', threshold: 0 },
+    );
+    document.querySelectorAll('section[id]').forEach((s) => observer.observe(s));
+    window.addEventListener('resize', () => {
+      const active = navLinks.find((l) => l.classList.contains('text-paper'));
+      if (active) moveIndicator(active);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const active = navLinks.find((l) => l.classList.contains('text-paper'));
+        if (active) moveIndicator(active);
+      });
+    }
+  }
+
+  let isOpen = false;
+  let prevOverflow = '';
+
+  function focusables() {
+    return [
+      toggle,
+      ...Array.from(
+        menu.querySelectorAll('a[href], button:not([disabled])'),
+      ),
+    ].filter(Boolean);
+  }
+
+  function onKeyDown(event) {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      closeMenu(true);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openMenu() {
+    if (!toggle || !menu) return;
+    isOpen = true;
+    prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Cerrar menú');
+    menu.removeAttribute('inert');
+    menu.classList.add('is-open');
+    document.addEventListener('keydown', onKeyDown);
+    requestAnimationFrame(() => {
+      const first = menu.querySelector('[data-menu-link]');
+      if (first) first.focus();
+    });
+  }
+
+  function closeMenu(restoreFocus) {
+    if (!toggle || !menu || !isOpen) return;
+    isOpen = false;
+    document.body.style.overflow = prevOverflow;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Abrir menú');
+    menu.classList.remove('is-open');
+    menu.setAttribute('inert', '');
+    document.removeEventListener('keydown', onKeyDown);
+    if (restoreFocus) toggle.focus();
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (isOpen) closeMenu(true);
+    else openMenu();
+  });
+
+  menu?.addEventListener('click', (event) => {
+    if (event.target.closest('[data-menu-link], a[href^="mailto:"]')) {
+      closeMenu(false);
+    }
+  });
+</script>

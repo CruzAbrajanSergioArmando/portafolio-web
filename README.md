@@ -1,91 +1,89 @@
-# 🌟 **Portafolio Web — Sergio Armando Cruz Abraján**
+# Portafolio — Sergio Armando Cruz Abraján
 
-> 🚀 Mi portafolio personal desarrollado con **Astro**, **React**, **Tailwind CSS** y **Framer Motion**.  
-> Un espacio donde presento mis proyectos, habilidades y pasión por el desarrollo web moderno, combinando mis conocimientos en matemáticas aplicadas y programación.
+Portafolio personal de **Sergio Cruz**, desarrollador fullstack con formación en matemáticas aplicadas. El concepto editorial es *del teorema al producto*: una interfaz técnica y cálida que conecta el rigor de las matemáticas con el detalle del software.
 
-[![banner](https://user-images.githubusercontent.com/YourUserID/your-repo/main/public/preview.png)](https://your-portfolio-url.com)
-*(Vista previa del portafolio)*
+**Sitio:** [portafolio-web-ochre.vercel.app](https://portafolio-web-ochre.vercel.app)
 
 ---
 
-## 📑 **Índice**
+## ✨ Qué incluye
 
-1. [✨ Características principales](#-características-principales)  
-2. [🧰 Tecnologías utilizadas](#-tecnologías-utilizadas)  
-3. [🗂️ Estructura del proyecto](#️-estructura-del-proyecto)  
-4. [🧞 Comandos útiles](#-comandos-útiles)  
-5. [💼 Secciones del portafolio](#-secciones-del-portafolio)  
-6. [🚀 Despliegue](#-despliegue)  
-7. [🧠 Aprendizajes y objetivos](#-aprendizajes-y-objetivos)  
-8. [📬 Contacto](#-contacto)  
-9. [⭐ Agradecimiento](#-agradecimiento)
+- **Sistema visual editorial**: tinta, papel y un acento chartreuse; tipografía Instrument Serif, Inter y JetBrains Mono.
+- **Hero con atractor de Lorenz** dibujado en Canvas, con pausa fuera de pantalla, pestaña oculta y respeto a `prefers-reduced-motion`.
+- **Casos de estudio en `<dialog>` nativo**: reto, solución, decisiones y stack de cada proyecto; el navegador aporta foco atrapado, cierre con `Escape`, backdrop y restauración del foco.
+- **Astro puro, sin framework de UI**: las secciones se renderizan en servidor y la interactividad son scripts vanilla pequeños (menú, dialogs, copiar correo, reveals). El JS total del sitio son ~6 KB.
+- **Animaciones con propósito**: reveals al hacer scroll, marquee, progreso de lectura, menú móvil y microinteracciones; todas desactivadas o reducidas con `prefers-reduced-motion`.
+- **Accesibilidad**: HTML semántico, enlace para saltar al contenido, foco visible, navegación por teclado, textos alternativos y contraste cuidado.
+- **Contenido real**: nombre, correo, GitHub, LinkedIn y proyectos verificados. Sin métricas ni experiencia inventadas.
+- **Rendimiento**: imágenes WebP responsive con `srcset`, retrato recortado con alfa (~30 KB), HTML con el contenido de los casos ya renderizado (indexable sin JS).
+- **Responsive**: composición editorial en desktop y una versión móvil con diagramas simplificados para no sacrificar legibilidad.
 
----
+## 🧰 Stack
 
-## ✨ **Características principales**
+| Área | Herramientas |
+| --- | --- |
+| Framework | Astro 4 |
+| UI interactiva | Componentes Astro + scripts vanilla (sin React) |
+| Estilos | Tailwind CSS 3 |
+| Animación | CSS + IntersectionObserver + Canvas API |
+| Visuales | Canvas API, SVG |
+| Tipografía | Instrument Serif, Inter, JetBrains Mono |
 
-✅ Sitio **ultrarrápido** gracias a Astro.  
-🎨 Diseño **moderno y responsive** con Tailwind CSS.  
-⚛️ Componentes **React** integrados perfectamente.  
-🎞️ Animaciones fluidas con **Framer Motion**.  
-🧠 Código limpio y fácil de mantener.  
-🌙 (Opcional) Modo oscuro implementado.  
+## 🗂️ Estructura
 
----
-
-## 🧰 **Tecnologías utilizadas**
-
-| Tecnología | Descripción |
-|-------------|--------------|
-| 🪐 **[Astro](https://astro.build/)** | Framework moderno para sitios estáticos |
-| ⚛️ **[React](https://react.dev/)** | Librería para componentes interactivos |
-| 🎨 **[Tailwind CSS](https://tailwindcss.com/)** | Framework CSS utilitario |
-| 🎞️ **[Framer Motion](https://www.framer.com/motion/)** | Librería de animaciones para React |
-| ☁️ **[Vercel](https://vercel.com/)** | Plataforma recomendada para el despliegue |
-
----
-
-## 🗂️ **Estructura del proyecto**
-
-```bash
+```text
 /
-├── public/               # Archivos estáticos (imágenes, íconos, etc.)
+├── public/
+│   ├── og.png                  # Imagen para redes sociales
+│   ├── favicon.svg
+│   ├── profile-420.webp / profile-700.webp   # Retrato optimizado (srcset)
+│   └── proyectos/              # Previews reales de proyectos
 ├── src/
-│   ├── components/       # Componentes React y Astro
-│   ├── layouts/          # Plantillas base del sitio
-│   ├── pages/            # Rutas principales (index, proyectos, contacto)
-│   ├── sections/         # Secciones personalizadas (sobre mí, habilidades, etc.)
-│   └── styles/           # Configuración y estilos globales
-└── package.json          # Dependencias y scripts
+│   ├── components/
+│   │   ├── layout/             # Header y Footer
+│   │   ├── project/            # Media y diagramas de proyectos
+│   │   ├── sections/           # Hero, About, Method, Projects, Stack, Contact
+│   │   ├── ui/                 # SectionHeader, Marquee, iconos
+│   │   └── visuals/            # Atractor de Lorenz
+│   ├── config/                 # Datos del sitio y navegación
+│   ├── data/                   # Proyectos, método y stack
+│   ├── layouts/                # BaseLayout con metadatos y JSON-LD
+│   ├── pages/                  # Home
+│   └── styles/                 # Sistema de diseño
+└── astro.config.mjs
 ```
 
----
-
-## 🧞 **Comandos útiles**
-
-El proyecto incluye varios scripts útiles definidos en `package.json`. A continuación se describen y se muestran ejemplos de uso.
+## 🧞 Comandos
 
 | Comando | Qué hace |
-|---------|---------|
-| `npm install` | Instala las dependencias del proyecto |
-| `npm run dev` | Inicia el servidor de desarrollo (ejecuta `astro dev`) |
-| `npm start` | Alias que también inicia el servidor de desarrollo (`astro dev`) |
-| `npm run build` | Ejecuta `astro check` y luego `astro build` para generar la versión de producción |
-| `npm run preview` | Inicia `astro preview` para servir la build localmente |
-| `npm run astro` | Ejecuta el binario local de Astro — útil para comandos directos de Astro |
+| --- | --- |
+| `npm install` | Instala las dependencias |
+| `npm run dev` | Servidor de desarrollo en `http://localhost:4321` |
+| `npm run build` | Ejecuta `astro check` y genera la build de producción |
+| `npm run preview` | Sirve la build localmente |
 
-Ejemplos rápidos:
+## 🚀 Despliegue
 
-```zsh
-# instalar dependencias
-npm install
+El sitio está desplegado en Vercel. Para publicar cambios:
 
-# iniciar servidor de desarrollo
-npm run dev
-
-# construir para producción
+```bash
 npm run build
-
-# previsualizar la build
-npm run preview
 ```
+
+La salida estática se genera en `dist/`.
+
+## 💼 Proyectos
+
+- **Gabigurumis** — e-commerce artesanal con Next.js y carrito persistente que arma el pedido por WhatsApp. Proyecto de cliente; el código es privado y está disponible para revisión en entrevista.
+- **Pedidos Bot** — bot de WhatsApp para una panadería: Cloudflare Workers, D1/SQLite, WhatsApp Cloud API e IA para extraer pedidos. Proyecto privado en producción.
+- **Snake Pro** — juego clásico con Canvas 2D, bucle de tiempo fijo y controles de teclado y gesto. [Demo](https://snake-pro.vercel.app/juego) · [Código](https://github.com/CruzAbrajanSergioArmando/snake-pro)
+
+## 📬 Contacto
+
+- **Correo:** [cruz.abrajan.sergio.armando@gmail.com](mailto:cruz.abrajan.sergio.armando@gmail.com)
+- **GitHub:** [CruzAbrajanSergioArmando](https://github.com/CruzAbrajanSergioArmando)
+- **LinkedIn:** [Sergio Armando Cruz Abraján](https://www.linkedin.com/in/sergio-armando-cruz-abraj%C3%A1n-1910bb234/)
+
+---
+
+Diseñado y programado con intención: lógica, criterio y detalle.

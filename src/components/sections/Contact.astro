@@ -1,0 +1,189 @@
+---
+import { site } from '../../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<section id="contacto" class="theme-light relative overflow-hidden bg-paper text-ink">
+  <div class="bg-grid-paper mask-radial absolute inset-0 opacity-70" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-acid/40 blur-[150px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-wide relative py-24 md:py-32">
+    <div class="reveal">
+      <div class="flex items-center gap-4 border-t border-ink/15 pt-6">
+        <span class="font-mono text-xs text-ink">05</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-ink/60">
+          Contacto
+        </span>
+        <span aria-hidden="true" class="h-px flex-1 bg-ink/15"></span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">
+          Última sección
+        </span>
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <div class="reveal" style="--reveal-delay:60ms">
+          <h2
+            class="text-balance font-display text-[clamp(2.9rem,7vw,6.2rem)] leading-[0.92] tracking-[-0.02em] text-ink"
+          >
+            ¿Tienes un problema{' '}
+            <em class="italic underline decoration-acid decoration-[0.09em] underline-offset-[0.08em]">
+              interesante
+            </em>
+            ?
+          </h2>
+        </div>
+
+        <div class="reveal" style="--reveal-delay:140ms">
+          <p class="mt-7 max-w-xl text-pretty text-base leading-relaxed text-ink/65">
+            Estoy abierto a roles fullstack, proyectos freelance y colaboraciones donde el diseño y
+            la ingeniería se tomen en serio. Si tienes una idea —o apenas un problema— escríbeme y lo
+            aterrizamos.
+          </p>
+        </div>
+
+        <div class="reveal" style="--reveal-delay:220ms">
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${site.email}`} class="btn btn-ink">
+              Escribir un correo
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper"
+            >
+              LinkedIn
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal" style="--reveal-delay:300ms">
+          <div class="mt-10 flex items-center gap-2">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40 opacity-60"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-ink"></span>
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/65">
+              {site.availability}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="reveal" style="--reveal-delay:180ms">
+          <div class="relative border border-ink/15 bg-paper/70 p-5 backdrop-blur sm:p-6">
+            <div class="flex items-center justify-between border-b border-ink/15 pb-3">
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">
+                Correo directo
+              </span>
+              <span class="font-mono text-[11px] text-ink/60">01 / 01</span>
+            </div>
+
+            <button
+              type="button"
+              id="copy-email"
+              data-email={site.email}
+              class="group mt-5 flex w-full flex-col items-start gap-2 border border-ink/15 bg-paper p-3.5 text-left transition-colors hover:border-ink/40 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+              aria-label="Copiar correo electrónico"
+            >
+              <span class="w-full min-w-0 truncate font-mono text-[11px] text-ink sm:w-auto sm:flex-1 sm:text-xs">
+                {site.email}
+              </span>
+              <span
+                id="copy-status"
+                class="flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/65 transition-colors group-hover:text-ink"
+                aria-live="polite"
+              >
+                ⧉ Copiar
+              </span>
+            </button>
+
+            <div class="mt-6 space-y-3">
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between border-b border-ink/10 pb-3 text-sm text-ink/70 transition-colors hover:text-ink"
+              >
+                GitHub
+                <span class="font-mono text-[11px] text-ink/65 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink">
+                  ↗
+                </span>
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between border-b border-ink/10 pb-3 text-sm text-ink/70 transition-colors hover:text-ink"
+              >
+                LinkedIn
+                <span class="font-mono text-[11px] text-ink/65 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink">
+                  ↗
+                </span>
+              </a>
+            </div>
+
+            <p class="mt-6 text-[12px] leading-relaxed text-ink/65">
+              Respondo personalmente. Sin formularios, sin bots y sin intermediarios.
+            </p>
+
+            <div class="mt-6 flex items-center justify-between border-t border-ink/15 pt-4">
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
+                respuesta = f(idea)
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
+                Proyectos
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div
+        class="mt-16 flex flex-col gap-3 border-t border-ink/15 pt-5 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/65">
+          © {year} Sergio Cruz
+        </span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
+          Lógica · diseño · detalle
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck — script vanilla de cliente (Astro lo bundlea sin tipos)
+  const copyButton = document.getElementById('copy-email');
+  const copyStatus = document.getElementById('copy-status');
+  let copyTimer = 0;
+
+  copyButton?.addEventListener('click', async () => {
+    const email = copyButton.getAttribute('data-email');
+    if (!email) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyStatus) copyStatus.textContent = '✓ Copiado';
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        if (copyStatus) copyStatus.textContent = '⧉ Copiar';
+      }, 2200);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

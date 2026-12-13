@@ -1,0 +1,146 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import { site } from '../../config/site';
+
+const ficha = [
+  { label: 'Nombre', value: site.name },
+  { label: 'Formación', value: site.education },
+  { label: 'Rol', value: site.role },
+  { label: 'Enfoque', value: site.focus },
+  {
+    label: 'Herramientas',
+    value: 'TypeScript · React · Next.js · Astro · Node',
+  },
+  {
+    label: 'Intereses',
+    value: 'Sistemas complejos · visualización · interfaces',
+  },
+];
+
+const principles = [
+  {
+    index: 'A.01',
+    title: 'Claridad',
+    body: 'El código y las interfaces se entienden sin manual. Si hay que explicarlo demasiado, todavía no está bien resuelto.',
+  },
+  {
+    index: 'A.02',
+    title: 'Rigor',
+    body: 'Los casos borde no se parchean: se modelan. La validación vive en el código, no en la suerte ni en el prompt.',
+  },
+  {
+    index: 'A.03',
+    title: 'Detalle',
+    body: 'Una transición, un estado vacío o un mensaje de error también son diseño. Ahí se nota si alguien pensó en la persona.',
+  },
+];
+---
+
+<section id="sobre-mi" class="section-shell">
+  <div class="reveal">
+    <SectionHeader index="01" label="Sobre mí" meta="Perfil">
+      <Fragment slot="title">
+        Pienso en <em class="italic text-acid">modelos</em>.
+        <br class="hidden sm:block" /> Construyo{' '}
+        <em class="italic text-acid">productos</em>.
+      </Fragment>
+      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-fog md:col-span-4 md:justify-self-end">
+        Matemáticas aplicadas y desarrollo fullstack: dos lenguajes para el mismo objetivo, reducir
+        la complejidad.
+      </p>
+    </SectionHeader>
+  </div>
+
+  <div class="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <div class="reveal" style="--reveal-delay:80ms">
+        <div class="max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-fog sm:text-base">
+          <p>
+            Mi formación en matemáticas aplicadas me enseñó a descomponer problemas, buscar
+            invariantes y desconfiar de las soluciones que solo funcionan en el caso feliz.
+          </p>
+          <p>
+            Como desarrollador fullstack llevo esa misma lógica al producto: modelo los datos,
+            diseño la API, construyo la interfaz y cuido la última microinteracción. Me interesa que
+            las cosas se sientan simples por fuera porque alguien hizo el trabajo difícil por dentro.
+          </p>
+          <p>
+            Trabajo con TypeScript, React y Next.js. También con Astro, Cloudflare Workers y
+            automatizaciones que conectan IA con flujos reales, siempre con la validación y los
+            permisos del lado del código.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal" style="--reveal-delay:160ms">
+        <blockquote class="mt-10 border-l border-acid/70 pl-5">
+          <p class="text-balance font-display text-2xl leading-snug text-paper sm:text-3xl">
+            “La elegancia es la máxima economía de medios.”
+          </p>
+          <footer class="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-fog/80">
+            Mi forma de trabajar
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="reveal" style="--reveal-delay:240ms">
+        <div class="mt-10 grid gap-px bg-line/70 sm:grid-cols-3">
+          {
+            principles.map((principle) => (
+              <div class="group bg-ink p-5 transition-colors duration-300 hover:bg-ink-900">
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-acid/80">
+                  {principle.index}
+                </span>
+                <h3 class="mt-3 font-display text-xl text-paper">{principle.title}</h3>
+                <p class="mt-2 text-[13px] leading-relaxed text-fog">{principle.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal lg:col-span-5" style="--reveal-delay:140ms">
+      <div class="relative border border-line bg-ink-900/60">
+        <span class="absolute -left-px -top-px size-3 border-l border-t border-acid" aria-hidden="true"></span>
+        <span class="absolute -bottom-px -right-px size-3 border-b border-r border-acid" aria-hidden="true"></span>
+
+        <div class="flex items-center justify-between border-b border-line px-5 py-3">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-fog">Ficha / 001</span>
+          <span class="font-mono text-[11px] text-fog/80">SC—26</span>
+        </div>
+
+        <dl class="divide-y divide-line/70">
+          {
+            ficha.map((row) => (
+              <div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
+                <dt class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog/80">
+                  {row.label}
+                </dt>
+                <dd class="text-[13px] leading-snug text-paper/90">{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="flex items-center justify-between gap-4 border-t border-line bg-ink-950/50 px-5 py-4">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-fog/80">
+            f : problema ↦ producto
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-acid"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog">online</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-start gap-3 border border-line/70 p-4">
+        <span class="mt-1 font-mono text-[11px] text-acid">↳</span>
+        <p class="text-[13px] leading-relaxed text-fog">
+          Si el problema está bien definido, el código deja de ser el problema. Ahí empieza la parte
+          interesante.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

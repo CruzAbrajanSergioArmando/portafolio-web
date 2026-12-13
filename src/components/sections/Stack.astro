@@ -1,0 +1,96 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import { stack } from '../../data/stack';
+---
+
+<section id="stack" class="section-shell">
+  <div class="reveal">
+    <SectionHeader index="04" label="Stack" meta="Herramientas">
+      <Fragment slot="title">
+        Herramientas para{' '}
+        <em class="italic text-acid">pensar</em> y construir.
+      </Fragment>
+      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-fog md:col-span-4 md:justify-self-end">
+        Elijo la tecnología por el problema, no al revés. Este es el conjunto con el que trabajo hoy.
+      </p>
+    </SectionHeader>
+  </div>
+
+  <div class="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-4">
+      <div class="reveal">
+        <div class="lg:sticky lg:top-28">
+          <p class="text-balance font-display text-2xl leading-snug text-paper sm:text-3xl">
+            “Menos capas, más claridad. La herramienta correcta es la que desaparece del problema.”
+          </p>
+
+          <div class="mt-7 space-y-3 text-sm leading-relaxed text-fog">
+            <p>
+              Mi base es TypeScript con React y Next.js. Alrededor uso Astro para sitios de
+              contenido, Node para servicios y Cloudflare cuando el despliegue tiene que ser pequeño
+              y global.
+            </p>
+            <p>
+              También integro APIs de IA, pero con una regla: la IA propone, el código valida.
+            </p>
+          </div>
+
+          <div class="mt-8 border border-line bg-ink-900/60 p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-fog/80">
+                Explorando
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="size-1.5 rounded-full bg-acid"></span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog/80">now</span>
+              </span>
+            </div>
+            <p class="mt-3 text-[13px] leading-relaxed text-fog">
+              Visualización de datos, sistemas complejos y automatizaciones que quitan trabajo
+              repetitivo sin quitar criterio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8">
+      <div class="reveal" style="--reveal-delay:100ms">
+        <div class="border-t border-line">
+          {
+            stack.map((group, index) => (
+              <div class="border-b border-line py-7">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-mono text-[11px] uppercase tracking-[0.22em] text-acid">
+                    {group.title}
+                  </h3>
+                  <span class="font-mono text-[11px] text-fog/80">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <ul class="mt-5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li>
+                      <span class="chip">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="reveal" style="--reveal-delay:160ms">
+        <div class="mt-6 flex items-start gap-3">
+          <span class="mt-1 font-mono text-[11px] text-acid">↳</span>
+          <p class="text-[13px] leading-relaxed text-fog">
+            ¿Tu proyecto necesita algo fuera de esta lista? También sé investigar, aprender y decir
+            que no cuando hace falta.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

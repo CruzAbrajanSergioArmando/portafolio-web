@@ -2,7 +2,11 @@
   "compilerOptions": {
     "target": "ESNext",
     "useDefineForClassFields": true,
-    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ESNext"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "esModuleInterop": false,
@@ -15,9 +19,20 @@
     "moduleResolution": "Node",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "react-jsx",
-    "types": ["astro/client", "react", "react-dom"]
+    "types": [
+      "astro/client"
+    ],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
-  "include": ["src", "astro.config.*", "public"],
-  "exclude": ["node_modules", ".astro", "dist"]
+  "include": [
+    "src",
+    "astro.config.*",
+    "public"
+  ],
+  "exclude": [
+    "node_modules",
+    ".astro",
+    "dist"
+  ]
 }

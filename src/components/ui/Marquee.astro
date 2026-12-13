@@ -1,0 +1,38 @@
+---
+const items = [
+  'Matemáticas aplicadas',
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Astro',
+  'Diseño de producto',
+  'Node.js',
+  'Cloudflare Workers',
+  'Interfaces',
+  'Datos',
+];
+---
+
+<div class="marquee border-y border-line/80 bg-ink-950/40 py-4" aria-label="Tecnologías y áreas de trabajo">
+  <div class="marquee-track">
+    {
+      [0, 1].map((copy) => (
+        <div
+          class="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10"
+          aria-hidden={copy === 1 ? 'true' : undefined}
+        >
+          {items.map((item) => (
+            <div class="flex shrink-0 items-center gap-8 sm:gap-10">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-fog">
+                {item}
+              </span>
+              <span class="text-[11px] text-acid" aria-hidden="true">
+                ✳
+              </span>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

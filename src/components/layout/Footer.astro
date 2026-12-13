@@ -1,0 +1,127 @@
+---
+import { site } from '../../config/site';
+import { nav } from '../../config/nav';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden border-t border-line bg-ink-950">
+  <div class="bg-grid absolute inset-0 opacity-40 mask-radial" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[46rem] -translate-x-1/2 rounded-full bg-acid/[0.06] blur-[130px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-wide relative z-10">
+    <div class="grid gap-12 border-b border-line/70 py-16 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <a href="/#inicio" class="group inline-flex items-center gap-3" aria-label="Volver al inicio">
+          <span class="relative grid size-10 place-items-center border border-line bg-ink-900 transition-colors group-hover:border-acid/60">
+            <span class="font-display text-xl italic leading-none text-paper transition-colors group-hover:text-acid">s</span>
+            <span class="absolute -right-1 -top-1 size-1.5 bg-acid"></span>
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-fog">
+            Sergio Cruz
+          </span>
+        </a>
+
+        <p class="mt-6 max-w-xs text-pretty text-sm leading-relaxed text-fog">
+          Software con lógica, criterio y detalle. Hecho desde el problema hacia
+          la última microinteracción.
+        </p>
+
+        <a
+          href={`mailto:${site.email}`}
+          class="link-underline mt-6 inline-block font-mono text-[11px] text-paper transition-colors hover:text-acid"
+        >
+          {site.email}
+        </a>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="label">Navegación</p>
+        <ul class="mt-5 space-y-2.5">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="group inline-flex items-baseline gap-2 text-sm text-fog transition-colors hover:text-paper"
+                >
+                  <span class="font-mono text-[11px] text-fog/80 transition-colors group-hover:text-acid">
+                    {item.index}
+                  </span>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="label">En otros lugares</p>
+        <div class="mt-5 flex flex-col gap-3">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between border-b border-line/60 pb-3 text-sm text-fog transition-colors hover:text-paper"
+          >
+            GitHub
+            <span class="font-mono text-[10px] text-fog/80 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid">↗</span>
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between border-b border-line/60 pb-3 text-sm text-fog transition-colors hover:text-paper"
+          >
+            LinkedIn
+            <span class="font-mono text-[10px] text-fog/80 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid">↗</span>
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            class="group flex items-center justify-between border-b border-line/60 pb-3 text-sm text-fog transition-colors hover:text-paper"
+          >
+            Correo
+            <span class="font-mono text-[10px] text-fog/80 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-acid">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-fog/80">
+        © {year} Sergio Cruz · Diseñado y programado con intención
+      </p>
+      <div class="flex items-center gap-5">
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-fog/80">
+          Astro + React + Tailwind
+        </span>
+        <a
+          href="/#inicio"
+          class="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fog transition-colors hover:text-acid"
+        >
+          Volver arriba
+          <svg
+            class="size-3 transition-transform group-hover:-translate-y-0.5"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M8 13V3M4 7l4-4 4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide relative z-0 select-none pb-2" aria-hidden="true">
+    <p class="text-outline whitespace-nowrap font-display text-[clamp(4rem,15.5vw,14rem)] leading-[0.72] tracking-[-0.03em]">
+      SERGIO CRUZ<span class="text-acid" style="-webkit-text-stroke:0">.</span>
+    </p>
+  </div>
+</footer>

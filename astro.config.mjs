@@ -1,8 +1,12 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), react()],
+  // Mantener en sync con `url` en src/config/site.ts
+  site: 'https://portafolio-web-ochre.vercel.app',
+  integrations: [tailwind()],
+  devToolbar: {
+    enabled: false,
+  },
 });

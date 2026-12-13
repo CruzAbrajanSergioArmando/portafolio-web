@@ -1,0 +1,15 @@
+export const site = {
+  name: 'Sergio Armando Cruz Abraján',
+  shortName: 'Sergio Cruz',
+  role: 'Desarrollador Fullstack',
+  email: 'cruz.abrajan.sergio.armando@gmail.com',
+  github: 'https://github.com/CruzAbrajanSergioArmando',
+  linkedin:
+    'https://www.linkedin.com/in/sergio-armando-cruz-abraj%C3%A1n-1910bb234/',
+  url: 'https://portafolio-web-ochre.vercel.app',
+  description:
+    'Portafolio de Sergio Cruz: desarrollador fullstack con formación en matemáticas aplicadas. Interfaces claras, sistemas sólidos y detalle de principio a fin.',
+  availability: 'Disponible para nuevos proyectos',
+  education: 'Matemáticas Aplicadas y Computación',
+  focus: 'Producto · datos · interfaces',
+} as const;

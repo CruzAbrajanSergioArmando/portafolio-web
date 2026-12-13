@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada — Sergio Cruz" showCanonical={false}>
+  <section class="section-shell pt-40 md:pt-52">
+    <p class="label-acid">Error 404</p>
+
+    <h1
+      class="mt-6 text-balance font-display text-[clamp(2.9rem,7vw,6rem)] leading-[0.92] tracking-[-0.02em] text-paper"
+    >
+      Esta ruta no <em class="italic text-acid">existe</em>.
+    </h1>
+
+    <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-fog">
+      El enlace puede estar roto o la página se movió. Vuelve al inicio: ahí están los proyectos,
+      el método y una vía directa para hablar.
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      <a href="/" class="btn btn-acid">
+        Volver al inicio
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="/#proyectos" class="btn btn-outline"> Ver proyectos </a>
+    </div>
+  </section>
+</BaseLayout>
