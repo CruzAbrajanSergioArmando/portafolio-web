@@ -6,7 +6,8 @@
  * torsión suave curva las líneas y la proyección perspectívica los lleva
  * a pantalla. e₁, e₂ y e₃ se dibujan como flechas etiquetadas.
  * Fijo detrás del contenido; se pausa con la pestaña oculta y con
- * prefers-reduced-motion dibuja un único fotograma estático.
+ * prefers-reduced-motion —o en móvil (≤768px), para agilizar la carga— dibuja
+ * un único fotograma estático a modo de imagen de fondo, sin bucle de animación.
  */
 ---
 
@@ -24,15 +25,15 @@
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SPACING = 72;
-    // En móvil se reduce la carga por fotograma (menos líneas de la retícula,
-    // pasos más largos, DPR 1 y ~30 fps): el movimiento es lento y no se
-    // percibe pérdida, pero el scroll deja de tironear.
+    // En móvil (≤768px) no hay bucle de animación: se dibuja un único
+    // fotograma estático como imagen de fondo. Se eligió a propósito —
+    // a cambio de perder el movimiento en pantallas pequeñas, la carga y
+    // el scroll dejan de competir con el canvas (costaba batería y tirones
+    // en Safari). Al ser un solo dibujo, se renderiza con la misma
+    // calidad (retícula completa, DPR alto) que en escritorio.
     let isMobile = window.matchMedia('(max-width: 768px)').matches;
-    let N = isMobile ? 3 : 4; // retícula: coordenadas enteras en [-N, N] por eje
-    let lineStep = isMobile ? 64 : 48;
-    let lastFrame = 0;
-    let isScrolling = false;
-    let scrollTimer = 0;
+    const N = 4; // retícula: coordenadas enteras en [-N, N] por eje
+    const lineStep = 48;
     let resizeTimer = 0;
     const U = 100; // longitud de los vectores base dibujados
     const DIST = 1000; // distancia de la cámara (proyección perspectívica)
@@ -206,7 +207,7 @@
       ctx.lineWidth = 1;
       for (const plane of planes) {
         ctx.beginPath();
-        for (let a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / (isMobile ? 20 : 28)) {
+        for (let a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / 28) {
           const [x, y, z] = plane(a);
           const [sx, sy] = project(m, x, y, z, t);
           if (a === 0) ctx.moveTo(sx, sy);
@@ -270,37 +271,37 @@
       ctx.fill();
     }
 
+    function isStatic() {
+      return reduced || isMobile;
+    }
+
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
       isMobile = window.matchMedia('(max-width: 768px)').matches;
-      N = isMobile ? 3 : 4;
-      lineStep = isMobile ? 64 : 48;
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
-      const renderScale = isMobile ? 0.75 : 1;
-      canvas.width = Math.floor(width * dpr * renderScale);
-      canvas.height = Math.floor(height * dpr * renderScale);
-      ctx.setTransform(dpr * renderScale, 0, 0, dpr * renderScale, 0, 0);
-      if (reduced) draw(0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (isStatic()) {
+        draw(0);
+        stop();
+      } else {
+        start();
+      }
     }
 
     function frame(now) {
-      if (isMobile) {
-        // ~24 fps y pausa mientras se hace scroll: el movimiento es lento y
-        // continuo; pausarlo al desplazar libera el hilo principal y el
-        // scroll se siente fluido (la causa del «trabado» en Safari móvil).
-        if (!isScrolling && now - lastFrame >= 42) {
-          lastFrame = now;
-          draw(now);
-        }
-      } else {
-        draw(now);
+      if (isStatic()) {
+        raf = 0;
+        return;
       }
+      draw(now);
       raf = requestAnimationFrame(frame);
     }
 
     function start() {
-      if (reduced || raf) return;
+      if (isStatic() || raf) return;
       raf = requestAnimationFrame(frame);
     }
 
@@ -326,20 +327,12 @@
       },
       { passive: true },
     );
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!isMobile) return;
-        isScrolling = true;
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          isScrolling = false;
-          lastFrame = 0;
-        }, 140);
-      },
-      { passive: true },
-    );
     document.addEventListener('visibilitychange', onVisibility);
+    // En móvil el fotograma es estático: si cambia el tema claro/oscuro se
+    // redibuja una vez con los colores correspondientes.
+    new MutationObserver(() => {
+      if (isStatic()) draw(0);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     start();
   }
 

@@ -88,7 +88,9 @@ import { projects } from '../../data/projects';
                 </div>
               </div>
 
-              <div class:list={['relative md:col-span-7', index % 2 === 1 && 'md:order-1']}>
+              {/* En móvil la lista va solo con texto (más ligera y rápida de recorrer);
+                  la imagen/vista del proyecto se muestra al abrir el caso de estudio. */}
+              <div class:list={['relative hidden md:col-span-7 md:block', index % 2 === 1 && 'md:order-1']}>
                 <ProjectMedia project={project} uid={`${project.slug}-list`} />
                 <button
                   type="button"
@@ -206,33 +208,38 @@ import { projects } from '../../data/projects';
                     ))}
                   </ul>
 
+                  {/* Enlaces directos del proyecto: a la página si existe
+                      (kind: 'live') o al repositorio de Git (kind: 'code').
+                      Sin botón de contacto: el contacto vive en su sección. */}
                   {project.links.length > 0 && (
-                    <div class="mt-6 space-y-2">
+                    <div class="mt-6 space-y-2.5">
                       {project.links.map((link) => (
                         <a
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2.5 text-xs text-mist transition-colors hover:border-aqua/40 hover:text-paper"
+                          class:list={['btn w-full', link.kind === 'live' ? 'btn-primary' : 'btn-ghost']}
                         >
-                          {link.label}
-                          <ArrowUpRightIcon class="size-3.5 shrink-0 text-aqua" />
+                          {link.kind === 'code' ? 'Ver repositorio' : link.label}
+                          <ArrowUpRightIcon />
                         </a>
                       ))}
                     </div>
                   )}
 
                   {project.note && (
-                    <p class="mt-6 border-t border-white/[0.07] pt-4 text-[12px] leading-relaxed text-faint">
+                    <p
+                      class:list={[
+                        'text-[12px] leading-relaxed text-faint',
+                        project.links.length > 0
+                          ? 'mt-6 border-t border-white/[0.07] pt-4'
+                          : 'mt-6',
+                      ]}
+                    >
                       {project.note}
                     </p>
                   )}
                 </div>
-
-                <a href="#contacto" data-close-goto="contacto" class="btn btn-primary mt-3 w-full">
-                  Contactar
-                  <ArrowIcon />
-                </a>
               </aside>
             </div>
           </div>
