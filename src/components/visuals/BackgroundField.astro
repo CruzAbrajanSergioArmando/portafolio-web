@@ -31,6 +31,9 @@
     let N = isMobile ? 3 : 4; // retícula: coordenadas enteras en [-N, N] por eje
     let lineStep = isMobile ? 64 : 48;
     let lastFrame = 0;
+    let isScrolling = false;
+    let scrollTimer = 0;
+    let resizeTimer = 0;
     const U = 100; // longitud de los vectores base dibujados
     const DIST = 1000; // distancia de la cámara (proyección perspectívica)
     const FOCAL = 1000;
@@ -274,16 +277,23 @@
       N = isMobile ? 3 : 4;
       lineStep = isMobile ? 64 : 48;
       const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const renderScale = isMobile ? 0.75 : 1;
+      canvas.width = Math.floor(width * dpr * renderScale);
+      canvas.height = Math.floor(height * dpr * renderScale);
+      ctx.setTransform(dpr * renderScale, 0, 0, dpr * renderScale, 0, 0);
       if (reduced) draw(0);
     }
 
     function frame(now) {
-      // ~30 fps en móvil: la animación es lenta y continua, sin tirones de scroll
-      if (!isMobile || now - lastFrame >= 33) {
-        lastFrame = now;
+      if (isMobile) {
+        // ~24 fps y pausa mientras se hace scroll: el movimiento es lento y
+        // continuo; pausarlo al desplazar libera el hilo principal y el
+        // scroll se siente fluido (la causa del «trabado» en Safari móvil).
+        if (!isScrolling && now - lastFrame >= 42) {
+          lastFrame = now;
+          draw(now);
+        }
+      } else {
         draw(now);
       }
       raf = requestAnimationFrame(frame);
@@ -306,7 +316,29 @@
 
     resize();
     draw(0);
-    window.addEventListener('resize', resize, { passive: true });
+    // Resize con debounce: en móvil la barra de Safari cambia el alto al
+    // hacer scroll y redimensionar el canvas en cada paso tironea la página.
+    window.addEventListener(
+      'resize',
+      () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(resize, 150);
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!isMobile) return;
+        isScrolling = true;
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          isScrolling = false;
+          lastFrame = 0;
+        }, 140);
+      },
+      { passive: true },
+    );
     document.addEventListener('visibilitychange', onVisibility);
     start();
   }
