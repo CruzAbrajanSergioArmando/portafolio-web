@@ -2,7 +2,7 @@
 
 Portafolio profesional de **Sergio Armando Cruz Abraján**, estudiante de la Licenciatura en Matemáticas Aplicadas y Computación en la Facultad de Estudios Superiores Acatlán de la Universidad Nacional Autónoma de México y desarrollador fullstack. El concepto visual es **de la matriz a la interfaz**: un laboratorio matemático oscuro y moderno — papel milimétrico, fondo animado global de álgebra lineal y fórmulas como tipografía — que conecta el rigor de las matemáticas con el detalle del software.
 
-**Sitio:** [portafolio-web-ochre.vercel.app](https://portafolio-web-ochre.vercel.app)
+**Sitio:** [sergioarmandocruzabrajan.vercel.app](https://sergioarmandocruzabrajan.vercel.app)
 
 ---
 

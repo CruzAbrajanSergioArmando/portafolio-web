@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portafolio-web-ochre.vercel.app/sitemap.xml
+Sitemap: https://sergioarmandocruzabrajan.vercel.app/sitemap.xml
