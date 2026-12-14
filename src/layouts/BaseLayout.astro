@@ -3,6 +3,13 @@ import '../styles/globals.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import BackgroundField from '../components/visuals/BackgroundField.astro';
+import AnalyticsComponent from '@vercel/analytics/astro';
+
+// @vercel/analytics expone su componente Astro mediante un wrapper .ts que
+// astro-check (Astro 4) no reconoce como componente válido; en tiempo de
+// build el import funciona, por lo que solo se ajusta el tipado local.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const Analytics = AnalyticsComponent as any;
 import { site } from '../config/site';
 
 interface Props {
@@ -155,5 +162,7 @@ const schema = {
         elements.forEach((el) => observer.observe(el));
       })();
     </script>
+
+    <Analytics />
   </body>
 </html>
