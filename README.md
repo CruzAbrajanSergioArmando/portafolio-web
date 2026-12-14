@@ -1,6 +1,6 @@
 # Portafolio — Sergio Armando Cruz Abraján
 
-Portafolio personal de **Sergio Cruz**, desarrollador fullstack con formación en matemáticas aplicadas. El concepto editorial es *del teorema al producto*: una interfaz técnica y cálida que conecta el rigor de las matemáticas con el detalle del software.
+Portafolio profesional de **Sergio Armando Cruz Abraján**, estudiante de la Licenciatura en Matemáticas Aplicadas y Computación en la Facultad de Estudios Superiores Acatlán de la Universidad Nacional Autónoma de México y desarrollador fullstack. El concepto visual es **de la matriz a la interfaz**: un laboratorio matemático oscuro y moderno — papel milimétrico, fondo animado global de álgebra lineal y fórmulas como tipografía — que conecta el rigor de las matemáticas con el detalle del software.
 
 **Sitio:** [portafolio-web-ochre.vercel.app](https://portafolio-web-ochre.vercel.app)
 
@@ -8,15 +8,16 @@ Portafolio personal de **Sergio Cruz**, desarrollador fullstack con formación e
 
 ## ✨ Qué incluye
 
-- **Sistema visual editorial**: tinta, papel y un acento chartreuse; tipografía Instrument Serif, Inter y JetBrains Mono.
-- **Hero con atractor de Lorenz** dibujado en Canvas, con pausa fuera de pantalla, pestaña oculta y respeto a `prefers-reduced-motion`.
+- **Sistema visual «laboratorio matemático»**: fondo grafito azulado (`night`), degradado violeta → cyan → menta, paneles *glass* con blur y píldoras redondeadas. Tipografía Inter (titulares), JetBrains Mono (etiquetas y fórmulas) e Instrument Serif itálica para las «variables» del titular.
+- **Fondo animado global de álgebra lineal**: una matriz compuesta 3×3 que varía lentamente (rotaciones en los tres ejes, cizalla y escala) transforma en canvas, con torsión suave y proyección perspectívica, la retícula de R³, el cubo y la esfera unidad y los vectores base e₁, e₂ y e₃, detrás de todo el contenido (`BackgroundField`), con pausa ante pestaña oculta y fotograma estático ante `prefers-reduced-motion`. El retrato se presenta en la sección Perfil junto con la ficha académica.
+- **Tema claro/oscuro**: botón sol/luna en el header; los tokens de color son variables CSS (`--c-night-*`, `--c-paper`, `--c-mist`, `--c-faint`, `--c-white`) y `data-theme="light"` en `<html>` invierte la paleta completa. La preferencia se guarda en `localStorage` y se aplica antes del primer render sin destellos.
+- **Animaciones con propósito**: reveals con desenfoque al hacer scroll, entrada escalonada del hero, progreso de lectura y microinteracciones en tarjetas y botones; todo desactivado o reducido con `prefers-reduced-motion`.
 - **Casos de estudio en `<dialog>` nativo**: reto, solución, decisiones y stack de cada proyecto; el navegador aporta foco atrapado, cierre con `Escape`, backdrop y restauración del foco.
-- **Astro puro, sin framework de UI**: las secciones se renderizan en servidor y la interactividad son scripts vanilla pequeños (menú, dialogs, copiar correo, reveals). El JS total del sitio son ~6 KB.
-- **Animaciones con propósito**: reveals al hacer scroll, marquee, progreso de lectura, menú móvil y microinteracciones; todas desactivadas o reducidas con `prefers-reduced-motion`.
+- **Astro puro, sin framework de UI**: las secciones se renderizan en servidor y la interactividad son scripts vanilla pequeños (menú móvil con foco atrapado, indicador de sección activa tipo píldora, dialogs, copiar correo, reveals).
 - **Accesibilidad**: HTML semántico, enlace para saltar al contenido, foco visible, navegación por teclado, textos alternativos y contraste cuidado.
 - **Contenido real**: nombre, correo, GitHub, LinkedIn y proyectos verificados. Sin métricas ni experiencia inventadas.
 - **Rendimiento**: imágenes WebP responsive con `srcset`, retrato recortado con alfa (~30 KB), HTML con el contenido de los casos ya renderizado (indexable sin JS).
-- **Responsive**: composición editorial en desktop y una versión móvil con diagramas simplificados para no sacrificar legibilidad.
+- **Responsive**: composición de laboratorio en desktop y versiones simplificadas en móvil para no sacrificar legibilidad.
 
 ## 🧰 Stack
 
@@ -26,8 +27,8 @@ Portafolio personal de **Sergio Cruz**, desarrollador fullstack con formación e
 | UI interactiva | Componentes Astro + scripts vanilla (sin React) |
 | Estilos | Tailwind CSS 3 |
 | Animación | CSS + IntersectionObserver + Canvas API |
-| Visuales | Canvas API, SVG |
-| Tipografía | Instrument Serif, Inter, JetBrains Mono |
+| Visuales | Canvas API (álgebra lineal), SVG (curvas y diagramas) |
+| Tipografía | Inter, JetBrains Mono, Instrument Serif (acento) |
 
 ## 🗂️ Estructura
 
@@ -35,21 +36,21 @@ Portafolio personal de **Sergio Cruz**, desarrollador fullstack con formación e
 /
 ├── public/
 │   ├── og.png                  # Imagen para redes sociales
-│   ├── favicon.svg
+│   ├── favicon.svg             # ∫ sobre degradado violeta → cyan
 │   ├── profile-420.webp / profile-700.webp   # Retrato optimizado (srcset)
 │   └── proyectos/              # Previews reales de proyectos
 ├── src/
 │   ├── components/
-│   │   ├── layout/             # Header y Footer
+│   │   ├── layout/             # Header píldora y Footer
 │   │   ├── project/            # Media y diagramas de proyectos
-│   │   ├── sections/           # Hero, About, Method, Projects, Stack, Contact
+│   │   ├── sections/           # Hero, About, Projects, Stack, Contact
 │   │   ├── ui/                 # SectionHeader, Marquee, iconos
-│   │   └── visuals/            # Atractor de Lorenz
+│   │   └── visuals/            # Fondo animado global (canvas)
 │   ├── config/                 # Datos del sitio y navegación
-│   ├── data/                   # Proyectos, método y stack
+│   ├── data/                   # Proyectos y stack
 │   ├── layouts/                # BaseLayout con metadatos y JSON-LD
-│   ├── pages/                  # Home
-│   └── styles/                 # Sistema de diseño
+│   ├── pages/                  # Home y 404
+│   └── styles/                 # Sistema de diseño (glass, grafos, degradados)
 └── astro.config.mjs
 ```
 

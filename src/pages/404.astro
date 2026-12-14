@@ -3,26 +3,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Página no encontrada — Sergio Cruz" showCanonical={false}>
-  <section class="section-shell pt-40 md:pt-52">
-    <p class="label-acid">Error 404</p>
-
-    <h1
-      class="mt-6 text-balance font-display text-[clamp(2.9rem,7vw,6rem)] leading-[0.92] tracking-[-0.02em] text-paper"
+  <section class="section-shell relative overflow-hidden pt-40 md:pt-52">
+    <div class="bg-graph mask-radial absolute inset-0 opacity-70" aria-hidden="true"></div>
+    <div
+      class="glow-blob absolute -left-32 top-10 h-80 w-80 bg-grape/[0.18]"
+      aria-hidden="true"
     >
-      Esta ruta no <em class="italic text-acid">existe</em>.
-    </h1>
+    </div>
 
-    <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-fog">
-      El enlace puede estar roto o la página se movió. Vuelve al inicio: ahí están los proyectos,
-      el método y una vía directa para hablar.
-    </p>
+    <div class="relative">
+      <p class="label">
+        <span class="text-aqua">404</span> · x ∉ rutas
+      </p>
 
-    <div class="mt-9 flex flex-wrap items-center gap-3">
-      <a href="/" class="btn btn-acid">
-        Volver al inicio
-        <span aria-hidden="true">→</span>
-      </a>
-      <a href="/#proyectos" class="btn btn-outline"> Ver proyectos </a>
+      <p class="text-outline mt-8 select-none text-[clamp(5rem,18vw,12rem)] font-semibold leading-none tracking-[-0.04em]" aria-hidden="true">
+        404
+      </p>
+
+      <h1 class="mt-6 text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-paper sm:text-5xl">
+        Esta ruta no <em class="accent-serif">existe</em>.
+      </h1>
+
+      <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-mist">
+        El enlace puede estar roto o la página se movió. Vuelve al inicio: ahí están los proyectos
+        y una vía directa para hablar.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="/" class="btn btn-primary">
+          Volver al inicio
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/#proyectos" class="btn btn-ghost">Ver proyectos</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

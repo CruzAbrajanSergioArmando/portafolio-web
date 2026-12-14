@@ -2,6 +2,7 @@
 import '../styles/globals.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import BackgroundField from '../components/visuals/BackgroundField.astro';
 import { site } from '../config/site';
 
 interface Props {
@@ -27,6 +28,10 @@ const schema = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   url: site.url,
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Facultad de Estudios Superiores Acatlán, Universidad Nacional Autónoma de México',
+  },
   sameAs: [site.github, site.linkedin],
   knowsAbout: [
     'Matemáticas aplicadas',
@@ -41,12 +46,23 @@ const schema = {
 ---
 
 <!DOCTYPE html>
-<html lang="es" class="bg-ink">
+<html lang="es" class="bg-night-900">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#08090B" />
+    <meta name="theme-color" content="#070818" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('sc-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#F2F3FA' : '#070818');
+      } catch (e) {}
+    </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -60,7 +76,7 @@ const schema = {
     <meta property="og:image" content={`${site.url}/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sergio Cruz — Del teorema al producto" />
+    <meta property="og:image:alt" content="Sergio Cruz — De la matriz a la interfaz" />
     <meta property="og:locale" content="es_MX" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -82,7 +98,7 @@ const schema = {
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/InstrumentSerif-400-normal-latin.woff2"
+      href="/fonts/Inter-600-normal-latin.woff2"
       crossorigin
     />
     <link
@@ -100,19 +116,19 @@ const schema = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </head>
 
-  <body class="flex min-h-screen flex-col bg-ink text-paper">
+  <body class="flex min-h-screen flex-col bg-night-900 text-paper">
     <a
       href="#contenido"
-      class="sr-only z-[90] bg-acid px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      class="sr-only z-[90] rounded-full bg-grape px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white shadow-glow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
     >
       Saltar al contenido
     </a>
 
-    <div class="grain" aria-hidden="true"></div>
+    <BackgroundField />
 
     <Header />
 
-    <main id="contenido" class="flex-1">
+    <main id="contenido" class="relative z-10 flex-1">
       <slot />
     </main>
 

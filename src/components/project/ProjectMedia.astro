@@ -13,15 +13,15 @@ const TOKEN =
     /(\/\/[^\n]*|"[^"]*"|'[^']*'|\b(?:const|let|function|while|for|if|return|new|type|await|async|export|import)\b|\b\d+(?:\.\d+)?\b)/g;
 
   function tokenClass(part: string): string {
-    if (part.startsWith('//')) return 'italic text-fog/80';
-    if (part.startsWith('"') || part.startsWith("'")) return 'text-ice';
+    if (part.startsWith('//')) return 'italic text-mist/80';
+    if (part.startsWith('"') || part.startsWith("'")) return 'text-aqua';
     if (
       /^(const|let|function|while|for|if|return|new|type|await|async|export|import)$/.test(
         part,
       )
     )
-      return 'text-acid';
-    if (/^\d+(\.\d+)?$/.test(part)) return 'text-acid/80';
+      return 'text-grape-light';
+    if (/^\d+(\.\d+)?$/.test(part)) return 'text-sun/90';
     return 'text-paper/75';
   }
 
@@ -33,24 +33,24 @@ const TOKEN =
   }
 ---
 
-<div class="frame transition-colors duration-500 group-hover:border-acid/40">
+<div class="frame transition-colors duration-500 group-hover:border-grape-light/40">
   <div class="frame-bar">
     <div class="flex min-w-0 items-center gap-2">
-      <span class="size-1.5 shrink-0 rounded-full bg-acid/80"></span>
-      <span class="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-fog/80">
+      <span class="size-1.5 shrink-0 rounded-full bg-grape-light/80"></span>
+      <span class="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-mist/80">
         {media.label}
       </span>
     </div>
     <div class="flex items-center gap-1.5" aria-hidden="true">
-      <span class="size-1.5 rounded-full bg-fog/25"></span>
-      <span class="size-1.5 rounded-full bg-fog/20"></span>
-      <span class="size-1.5 rounded-full bg-fog/15"></span>
+      <span class="size-1.5 rounded-full bg-mist/25"></span>
+      <span class="size-1.5 rounded-full bg-mist/20"></span>
+      <span class="size-1.5 rounded-full bg-mist/15"></span>
     </div>
   </div>
 
   <div
     class:list={[
-      'relative overflow-hidden bg-ink-950 sm:aspect-[16/10]',
+      'relative overflow-hidden bg-night-950 sm:aspect-[16/10]',
       media.kind === 'diagram' ? 'aspect-square' : 'aspect-[4/3]',
     ]}
   >
@@ -69,7 +69,7 @@ const TOKEN =
             class="h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.035]"
           />
           <div
-            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night-900/30 via-transparent to-transparent"
             aria-hidden="true"
           />
         </>
@@ -85,7 +85,7 @@ const TOKEN =
               <code>
                 {media.lines.map((line, index) => (
                   <span class="flex gap-3 sm:gap-4">
-                    <span class="w-4 shrink-0 select-none text-right text-fog/80">
+                    <span class="w-4 shrink-0 select-none text-right text-mist/80">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span class="whitespace-pre">
@@ -99,13 +99,13 @@ const TOKEN =
               </code>
             </pre>
           </div>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line/70 bg-ink-950/60 px-4 py-2">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line/70 bg-night-950/60 px-4 py-2">
             {media.footer.map((item) => (
-              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog/80">{item}</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-mist/80">{item}</span>
             ))}
             <span class="ml-auto flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-acid" />
-              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog/80">running</span>
+              <span class="size-1.5 rounded-full bg-mint" />
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-mist/80">running</span>
             </span>
           </div>
         </div>
@@ -116,37 +116,37 @@ const TOKEN =
       media.kind === 'diagram' && (
         <>
           <div class="flex h-full flex-col justify-center gap-2 p-3 sm:hidden">
-            <div class="border border-line bg-ink-900 px-3 py-2.5">
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">Canal</p>
+            <div class="border border-line bg-night-850 px-3 py-2.5">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-grape-light">Canal</p>
               <p class="mt-1 font-mono text-sm text-paper">
-                WhatsApp <span class="text-[11px] text-fog">→ mensaje</span>
+                WhatsApp <span class="text-[11px] text-mist">→ mensaje</span>
               </p>
             </div>
 
-            <div class="text-center font-mono text-[11px] text-acid" aria-hidden="true">
+            <div class="text-center font-mono text-[11px] text-grape-light" aria-hidden="true">
               ↓
             </div>
 
-            <div class="border border-acid/40 bg-ink-900 px-3 py-2.5">
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">Proceso</p>
+            <div class="border border-grape-light/40 bg-night-850 px-3 py-2.5">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-grape-light">Proceso</p>
               <p class="mt-1 font-mono text-sm text-paper">Worker</p>
-              <p class="mt-0.5 font-mono text-[11px] text-fog">firma · dedupe · estado</p>
+              <p class="mt-0.5 font-mono text-[11px] text-mist">firma · dedupe · estado</p>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <div class="border border-line bg-ink-900 px-3 py-2.5">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ice">Extracción</p>
+              <div class="border border-line bg-night-850 px-3 py-2.5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">Extracción</p>
                 <p class="mt-1 font-mono text-[13px] text-paper">IA · Gemini</p>
               </div>
-              <div class="border border-line bg-ink-900 px-3 py-2.5">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-acid">Persistencia</p>
+              <div class="border border-line bg-night-850 px-3 py-2.5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-grape-light">Persistencia</p>
                 <p class="mt-1 font-mono text-[13px] text-paper">D1 · SQLite</p>
               </div>
             </div>
 
             <div class="mt-1 flex items-center gap-2 border-t border-line pt-2.5">
-              <span class="size-1.5 shrink-0 bg-acid" aria-hidden="true" />
-              <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-fog">
+              <span class="size-1.5 shrink-0 bg-grape-light" aria-hidden="true" />
+              <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-mist">
                 La IA extrae · el código valida
               </p>
             </div>
@@ -161,7 +161,7 @@ const TOKEN =
             >
               <defs>
                 <pattern id={`${uid}-grid`} width="30" height="30" patternUnits="userSpaceOnUse">
-                  <path d="M30 0H0V30" fill="none" stroke="rgba(243,240,232,0.055)" stroke-width="1" />
+                  <path d="M30 0H0V30" fill="none" stroke="rgba(244,245,255,0.055)" stroke-width="1" />
                 </pattern>
                 <marker
                   id={`${uid}-arrow`}
@@ -172,10 +172,10 @@ const TOKEN =
                   marker-height="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M0 0L10 5L0 10z" fill="#9AA0A6" />
+                  <path d="M0 0L10 5L0 10z" fill="#A5AACB" />
                 </marker>
                 <marker
-                  id={`${uid}-arrow-acid`}
+                  id={`${uid}-arrow-grape`}
                   viewBox="0 0 10 10"
                   refX="9"
                   refY="5"
@@ -183,116 +183,116 @@ const TOKEN =
                   marker-height="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M0 0L10 5L0 10z" fill="#D9FF57" />
+                  <path d="M0 0L10 5L0 10z" fill="#A78BFA" />
                 </marker>
               </defs>
 
               <rect width="900" height="560" fill={`url(#${uid}-grid)`} opacity="0.55" />
 
               <g>
-                <rect x="40" y="210" width="190" height="120" fill="#0B0D10" stroke="rgba(243,240,232,0.18)" />
-                <text x="62" y="238" fill="#D9FF57" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="40" y="210" width="190" height="120" fill="#0C0F26" stroke="rgba(244,245,255,0.18)" />
+                <text x="62" y="238" fill="#A78BFA" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   CANAL
                 </text>
-                <text x="62" y="270" fill="#F3F0E8" font-size="24" font-family="'JetBrains Mono', monospace">
+                <text x="62" y="270" fill="#F4F5FF" font-size="24" font-family="'JetBrains Mono', monospace">
                   WhatsApp
                 </text>
-                <text x="62" y="296" fill="#9AA0A6" font-size="14" font-family="'JetBrains Mono', monospace">
+                <text x="62" y="296" fill="#A5AACB" font-size="14" font-family="'JetBrains Mono', monospace">
                   cliente / personal
                 </text>
-                <text x="62" y="318" fill="rgba(243,240,232,0.45)" font-size="12" font-family="'JetBrains Mono', monospace">
+                <text x="62" y="318" fill="rgba(244,245,255,0.45)" font-size="12" font-family="'JetBrains Mono', monospace">
                   Cloud API
                 </text>
               </g>
 
               <g>
-                <rect x="330" y="210" width="210" height="120" fill="#0B0D10" stroke="rgba(217,255,87,0.35)" />
-                <text x="352" y="238" fill="#D9FF57" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="330" y="210" width="210" height="120" fill="#0C0F26" stroke="rgba(217,255,87,0.35)" />
+                <text x="352" y="238" fill="#A78BFA" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   PROCESO
                 </text>
-                <text x="352" y="270" fill="#F3F0E8" font-size="24" font-family="'JetBrains Mono', monospace">
+                <text x="352" y="270" fill="#F4F5FF" font-size="24" font-family="'JetBrains Mono', monospace">
                   Worker
                 </text>
-                <text x="352" y="296" fill="#9AA0A6" font-size="13" font-family="'JetBrains Mono', monospace">
+                <text x="352" y="296" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
                   firma · dedupe · estado
                 </text>
-                <text x="352" y="318" fill="rgba(243,240,232,0.45)" font-size="12" font-family="'JetBrains Mono', monospace">
+                <text x="352" y="318" fill="rgba(244,245,255,0.45)" font-size="12" font-family="'JetBrains Mono', monospace">
                   POST /webhook
                 </text>
               </g>
 
               <g>
-                <rect x="640" y="80" width="220" height="100" fill="#0B0D10" stroke="rgba(243,240,232,0.18)" />
-                <text x="662" y="110" fill="#8FE3FF" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="640" y="80" width="220" height="100" fill="#0C0F26" stroke="rgba(244,245,255,0.18)" />
+                <text x="662" y="110" fill="#2DD4FF" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   EXTRACCIÓN
                 </text>
-                <text x="662" y="140" fill="#F3F0E8" font-size="23" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="140" fill="#F4F5FF" font-size="23" font-family="'JetBrains Mono', monospace">
                   IA · Gemini
                 </text>
-                <text x="662" y="164" fill="#9AA0A6" font-size="14" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="164" fill="#A5AACB" font-size="14" font-family="'JetBrains Mono', monospace">
                   solo devuelve JSON
                 </text>
               </g>
 
               <g>
-                <rect x="640" y="380" width="220" height="100" fill="#0B0D10" stroke="rgba(243,240,232,0.18)" />
-                <text x="662" y="410" fill="#D9FF57" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="640" y="380" width="220" height="100" fill="#0C0F26" stroke="rgba(244,245,255,0.18)" />
+                <text x="662" y="410" fill="#A78BFA" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   PERSISTENCIA
                 </text>
-                <text x="662" y="440" fill="#F3F0E8" font-size="23" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="440" fill="#F4F5FF" font-size="23" font-family="'JetBrains Mono', monospace">
                   D1 · SQLite
                 </text>
-                <text x="662" y="464" fill="#9AA0A6" font-size="14" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="464" fill="#A5AACB" font-size="14" font-family="'JetBrains Mono', monospace">
                   pedidos / conversaciones
                 </text>
               </g>
 
-              <line x1="230" y1="270" x2="322" y2="270" stroke="#9AA0A6" stroke-width="1.2" marker-end={`url(#${uid}-arrow)`} />
-              <text x="248" y="256" fill="#9AA0A6" font-size="13" font-family="'JetBrains Mono', monospace">
+              <line x1="230" y1="270" x2="322" y2="270" stroke="#A5AACB" stroke-width="1.2" marker-end={`url(#${uid}-arrow)`} />
+              <text x="248" y="256" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
                 mensaje
               </text>
 
               <path
                 d="M540 245 C600 245 590 130 632 130"
                 fill="none"
-                stroke="#9AA0A6"
+                stroke="#A5AACB"
                 stroke-width="1.2"
                 class="flow-line"
                 marker-start={`url(#${uid}-arrow)`}
                 marker-end={`url(#${uid}-arrow)`}
               />
-              <text x="556" y="196" fill="#9AA0A6" font-size="13" font-family="'JetBrains Mono', monospace">
+              <text x="556" y="196" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
                 JSON validado
               </text>
 
               <path
                 d="M540 295 C600 295 590 430 632 430"
                 fill="none"
-                stroke="#9AA0A6"
+                stroke="#A5AACB"
                 stroke-width="1.2"
                 class="flow-line"
                 marker-start={`url(#${uid}-arrow)`}
                 marker-end={`url(#${uid}-arrow)`}
               />
-              <text x="548" y="378" fill="#9AA0A6" font-size="13" font-family="'JetBrains Mono', monospace">
+              <text x="548" y="378" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
                 lectura / escritura
               </text>
 
               <path
                 d="M470 330 L470 505 L135 505 L135 338"
                 fill="none"
-                stroke="#D9FF57"
+                stroke="#A78BFA"
                 stroke-width="1.3"
-                marker-end={`url(#${uid}-arrow-acid)`}
+                marker-end={`url(#${uid}-arrow-grape)`}
               />
-              <text x="185" y="531" fill="#D9FF57" font-size="14" letter-spacing="1.2" font-family="'JetBrains Mono', monospace">
+              <text x="185" y="531" fill="#A78BFA" font-size="14" letter-spacing="1.2" font-family="'JetBrains Mono', monospace">
                 CONFIRMACIÓN EXPLÍCITA
               </text>
 
-              <text x="40" y="58" fill="rgba(243,240,232,0.55)" font-size="14" font-family="'JetBrains Mono', monospace">
+              <text x="40" y="58" fill="rgba(244,245,255,0.55)" font-size="14" font-family="'JetBrains Mono', monospace">
                 serverless · sin servidor propio
               </text>
-              <text x="40" y="80" fill="rgba(243,240,232,0.45)" font-size="13" font-family="'JetBrains Mono', monospace">
+              <text x="40" y="80" fill="rgba(244,245,255,0.45)" font-size="13" font-family="'JetBrains Mono', monospace">
                 permisos y validación del lado del código
               </text>
             </svg>
@@ -302,7 +302,7 @@ const TOKEN =
     }
 
     <span
-      class="pointer-events-none absolute right-4 top-4 grid size-9 place-items-center border border-paper/20 bg-ink/85 font-mono text-xs text-paper opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100"
+      class="pointer-events-none absolute right-4 top-4 grid size-9 place-items-center border border-paper/20 bg-night-950/85 font-mono text-xs text-paper opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100"
       aria-hidden="true"
     >
       ↗

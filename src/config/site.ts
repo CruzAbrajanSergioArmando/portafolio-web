@@ -8,8 +8,8 @@ export const site = {
     'https://www.linkedin.com/in/sergio-armando-cruz-abraj%C3%A1n-1910bb234/',
   url: 'https://portafolio-web-ochre.vercel.app',
   description:
-    'Portafolio de Sergio Cruz: desarrollador fullstack con formación en matemáticas aplicadas. Interfaces claras, sistemas sólidos y detalle de principio a fin.',
+    'Portafolio profesional de Sergio Cruz, estudiante de la Licenciatura en Matemáticas Aplicadas y Computación en la Facultad de Estudios Superiores Acatlán (UNAM) y desarrollador fullstack.',
   availability: 'Disponible para nuevos proyectos',
-  education: 'Matemáticas Aplicadas y Computación',
+  education: 'Licenciatura en Matemáticas Aplicadas y Computación',
   focus: 'Producto · datos · interfaces',
 } as const;

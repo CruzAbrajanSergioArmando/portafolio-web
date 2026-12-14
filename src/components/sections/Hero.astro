@@ -1,202 +1,64 @@
 ---
-import LorenzField from '../visuals/LorenzField.astro';
 import ArrowIcon from '../ui/ArrowIcon.astro';
-import { site } from '../../config/site';
-
-const meta = [
-  { label: 'Formación', value: site.education },
-  { label: 'Enfoque', value: site.focus },
-  { label: 'Disponibilidad', value: 'Proyectos y colaboraciones' },
-];
 ---
 
-<section id="inicio" class="relative overflow-hidden">
-  <div class="bg-grid mask-radial absolute inset-0 opacity-80" aria-hidden="true"></div>
-  <div
-    class="pointer-events-none absolute -left-48 top-[-10rem] h-[38rem] w-[38rem] rounded-full bg-acid/[0.055] blur-[140px]"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -right-40 top-1/3 h-[26rem] w-[26rem] rounded-full bg-ice/[0.035] blur-[120px]"
-    aria-hidden="true"
-  >
-  </div>
+<section id="inicio" class="relative overflow-hidden pb-20 pt-36 sm:pt-44 lg:pb-24 lg:pt-48">
+  <div class="bg-graph mask-radial absolute inset-0 opacity-80" aria-hidden="true"></div>
 
-  <div
-    class="container-wide relative flex min-h-[100svh] flex-col justify-center pb-16 pt-28 sm:pt-32 lg:pb-20 lg:pt-36"
-  >
-    <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-7">
-        <div
-          class="flex animate-rise flex-wrap items-center gap-x-4 gap-y-3"
-          style="animation-delay:60ms"
-        >
-          <span class="inline-flex items-center gap-2 border border-line px-3 py-1.5">
-            <span class="relative flex size-1.5">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-acid opacity-70"></span>
-              <span class="relative inline-flex size-1.5 rounded-full bg-acid"></span>
-            </span>
-            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-paper">
-              {site.availability}
-            </span>
-          </span>
-          <span class="label text-fog/80">Portafolio / 2026</span>
-        </div>
-
-        <h1
-          class="mt-7 animate-rise text-balance font-display text-[clamp(3.5rem,8.2vw,7.6rem)] leading-[0.88] tracking-[-0.025em]"
-          style="animation-delay:150ms"
-        >
-          Del <em class="italic text-acid">teorema</em>
-          <br />
-          al <em class="italic text-acid">producto</em>.
-        </h1>
-
-        <p
-          class="mt-7 max-w-xl animate-rise text-pretty text-base leading-relaxed text-fog sm:text-lg"
-          style="animation-delay:260ms"
-        >
-          Soy Sergio Cruz, desarrollador fullstack con formación en matemáticas aplicadas. Convierto
-          problemas complejos en interfaces claras, sistemas sólidos y software que se siente simple.
-        </p>
-
-        <div
-          class="mt-9 flex animate-rise flex-wrap items-center gap-3"
-          style="animation-delay:360ms"
-        >
-          <a href="#proyectos" class="btn btn-acid">
-            Ver proyectos
-            <ArrowIcon />
-          </a>
-          <a href="#contacto" class="btn btn-outline">
-            Hablemos
-            <ArrowIcon />
-          </a>
-        </div>
-
-        <dl
-          class="mt-12 grid animate-rise grid-cols-1 border-t border-line sm:grid-cols-3"
-          style="animation-delay:470ms"
-        >
-          {
-            meta.map((item, index) => (
-              <div
-                class:list={[
-                  'py-4 sm:px-5 sm:py-5',
-                  index > 0 && 'border-t border-line sm:border-l sm:border-t-0',
-                  index === 0 && 'sm:pl-0',
-                ]}
-              >
-                <dt class="label text-fog/80">{item.label}</dt>
-                <dd class="mt-2 max-w-[16rem] text-pretty text-[13px] leading-snug text-paper/90">
-                  {item.value}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
+  <div class="container-wide relative">
+    <div class="mx-auto max-w-4xl text-center">
+      <div
+        class="flex animate-rise flex-wrap items-center justify-center gap-x-4 gap-y-3"
+        style="animation-delay:60ms"
+      >
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
+          Portafolio profesional / 2026
+        </span>
       </div>
 
-      <div class="lg:col-span-5">
-        <div
-          class="relative mx-auto w-full max-w-[430px] animate-fade-scale"
-          style="animation-delay:300ms"
-        >
-          <div
-            class="absolute inset-[8%] rounded-full bg-[radial-gradient(circle_at_50%_38%,rgba(217,255,87,0.32),transparent_62%)] blur-2xl"
-            aria-hidden="true"
-          >
-          </div>
-          <div class="absolute inset-0 rounded-full border border-line/70" aria-hidden="true"></div>
-          <div
-            class="absolute inset-5 animate-spin-slow rounded-full border border-dashed border-line/70"
-            aria-hidden="true"
-          >
-          </div>
+      <h1
+        class="mt-8 animate-rise text-balance text-[clamp(3rem,8.4vw,6.8rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-paper"
+        style="animation-delay:150ms"
+      >
+        De la matriz
+        <br />
+        a la{' '}
+        <em class="accent-serif text-[1.05em]">interfaz</em>.
+      </h1>
 
-          <svg
-            viewBox="0 0 400 400"
-            class="absolute inset-0 h-full w-full animate-spin-slow text-fog/80"
-            aria-hidden="true"
-          >
-            <defs>
-              <path
-                id="orbit-path"
-                d="M200,200 m-184,0 a184,184 0 1,1 368,0 a184,184 0 1,1 -368,0"></path>
-            </defs>
-            <text fill="currentColor" font-size="8.5" letter-spacing="3.6" font-family="'JetBrains Mono', monospace">
-              <textPath href="#orbit-path" startOffset="0">
-                MATEMÁTICAS APLICADAS · CÓDIGO · DISEÑO · PRODUCTO ·
-              </textPath>
-            </text>
-          </svg>
+      <p
+        class="mx-auto mt-7 max-w-2xl animate-rise text-pretty text-base leading-relaxed text-mist sm:text-lg"
+        style="animation-delay:260ms"
+      >
+        Este portafolio presenta una selección de proyectos de desarrollo de software, casos de
+        estudio y capacidades técnicas, construidos con rigor lógico y atención al detalle.
+      </p>
 
-          <LorenzField class="absolute inset-0 h-full w-full opacity-90" />
-
-          <div class="relative mx-auto aspect-[5/6] w-[80%] overflow-hidden">
-            <img
-              src="/profile-700.webp"
-              srcset="/profile-420.webp 420w, /profile-700.webp 700w"
-              sizes="(min-width: 1024px) 360px, 70vw"
-              width="700"
-              height="696"
-              alt="Retrato de Sergio Cruz"
-              class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom brightness-110 drop-shadow-[0_24px_80px_rgba(217,255,87,0.16)]"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <div
-              class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink via-ink/70 to-transparent"
-              aria-hidden="true"
-            >
-            </div>
-          </div>
-
-          <span class="absolute left-[7%] top-[5%] font-mono text-[11px] text-fog/80" aria-hidden="true">
-            +
-          </span>
-          <span class="absolute bottom-[13%] right-[2%] font-mono text-[11px] text-fog/80" aria-hidden="true">
-            +
-          </span>
-
-          <div
-            class="absolute -bottom-4 -left-3 hidden w-[218px] border border-line bg-ink-900/95 p-3 shadow-2xl shadow-black/40 backdrop-blur sm:block lg:-left-10"
-            aria-hidden="true"
-          >
-            <div class="flex items-center gap-1.5 border-b border-line/70 pb-2">
-              <span class="size-1.5 rounded-full bg-fog/40"></span>
-              <span class="size-1.5 rounded-full bg-fog/25"></span>
-              <span class="size-1.5 rounded-full bg-acid/80"></span>
-              <span class="ml-auto font-mono text-[10px] text-fog/80">sergio.ts</span>
-            </div>
-            <pre class="mt-2 overflow-hidden font-mono text-[10px] leading-[1.7] text-fog"><code><span class="text-acid">const</span> sergio = &#123;
-  rol: <span class="text-ice">"fullstack"</span>,
-  base: <span class="text-ice">"matemáticas"</span>,
-  enfoque: <span class="text-ice">"producto"</span>,
-  estado: <span class="text-ice">"disponible"</span>,
-&#125;;</code></pre>
-          </div>
-        </div>
+      <div
+        class="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3"
+        style="animation-delay:360ms"
+      >
+        <a href="#proyectos" class="btn btn-primary">
+          Consultar proyectos
+          <ArrowIcon />
+        </a>
+        <a href="#contacto" class="btn btn-ghost">
+          Contactar
+          <ArrowIcon />
+        </a>
       </div>
+
     </div>
 
-    <div class="mt-16 flex items-end justify-between gap-6 lg:mt-20">
-      <a href="#sobre-mi" class="group flex items-center gap-3">
-        <span class="relative block h-10 w-px overflow-hidden bg-line">
-          <span class="absolute inset-0 animate-scroll-line bg-acid"></span>
+    <div class="mt-14 flex animate-rise flex-col items-center gap-3" style="animation-delay:520ms">
+      <a href="#sobre-mi" class="group flex flex-col items-center gap-3" aria-label="Ir al perfil">
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-faint transition-colors group-hover:text-paper">
+          Desplácese para explorar
         </span>
-        <span
-          class="font-mono text-[11px] uppercase tracking-[0.2em] text-fog transition-colors group-hover:text-paper"
-        >
-          Scroll para explorar
+        <span class="relative block h-10 w-px overflow-hidden bg-white/10">
+          <span class="absolute inset-0 animate-scroll-line bg-gradient-to-b from-grape-light to-aqua"></span>
         </span>
       </a>
-      <div class="hidden items-center gap-3 sm:flex">
-        <span class="h-px w-10 bg-line"></span>
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-fog/80">01 — 05</span>
-      </div>
     </div>
   </div>
 </section>

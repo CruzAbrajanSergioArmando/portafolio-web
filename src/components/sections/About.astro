@@ -5,142 +5,160 @@ import { site } from '../../config/site';
 const ficha = [
   { label: 'Nombre', value: site.name },
   { label: 'Formación', value: site.education },
+  { label: 'Institución', value: 'Facultad de Estudios Superiores Acatlán, UNAM' },
+  { label: 'Situación', value: 'Cursando la licenciatura' },
   { label: 'Rol', value: site.role },
   { label: 'Enfoque', value: site.focus },
-  {
-    label: 'Herramientas',
-    value: 'TypeScript · React · Next.js · Astro · Node',
-  },
-  {
-    label: 'Intereses',
-    value: 'Sistemas complejos · visualización · interfaces',
-  },
+  { label: 'Disponibilidad', value: site.availability },
 ];
 
 const principles = [
   {
+    symbol: '√x',
     index: 'A.01',
     title: 'Claridad',
-    body: 'El código y las interfaces se entienden sin manual. Si hay que explicarlo demasiado, todavía no está bien resuelto.',
+    body: 'El código y las interfaces deben comprenderse sin documentación adicional. Si un componente requiere una explicación excesiva, aún no está correctamente resuelto.',
   },
   {
+    symbol: '∀',
     index: 'A.02',
     title: 'Rigor',
-    body: 'Los casos borde no se parchean: se modelan. La validación vive en el código, no en la suerte ni en el prompt.',
+    body: 'Los casos límite no se corrigen de forma improvisada: se modelan desde el inicio. La validación reside en el código, mediante mecanismos deterministas y verificables.',
   },
   {
+    symbol: 'ε',
     index: 'A.03',
     title: 'Detalle',
-    body: 'Una transición, un estado vacío o un mensaje de error también son diseño. Ahí se nota si alguien pensó en la persona.',
+    body: 'Una transición, un estado vacío o un mensaje de error también forman parte del diseño. En esos detalles se evidencia la atención prestada a la persona usuaria.',
   },
 ];
 ---
 
 <section id="sobre-mi" class="section-shell">
   <div class="reveal">
-    <SectionHeader index="01" label="Sobre mí" meta="Perfil">
+    <SectionHeader index="01" label="Perfil" meta="Currículum" formula="T(v) = Av">
       <Fragment slot="title">
-        Pienso en <em class="italic text-acid">modelos</em>.
-        <br class="hidden sm:block" /> Construyo{' '}
-        <em class="italic text-acid">productos</em>.
+        Rigor <em class="accent-serif">matemático</em> aplicado al desarrollo de{' '}
+        <em class="accent-serif">software</em>.
       </Fragment>
-      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-fog md:col-span-4 md:justify-self-end">
-        Matemáticas aplicadas y desarrollo fullstack: dos lenguajes para el mismo objetivo, reducir
-        la complejidad.
+      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-mist md:col-span-4 md:justify-self-end">
+        Reducir la complejidad mediante modelos claros y verificables.
       </p>
     </SectionHeader>
   </div>
 
-  <div class="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
-    <div class="lg:col-span-7">
-      <div class="reveal" style="--reveal-delay:80ms">
-        <div class="max-w-2xl space-y-5 text-pretty text-[15px] leading-relaxed text-fog sm:text-base">
-          <p>
-            Mi formación en matemáticas aplicadas me enseñó a descomponer problemas, buscar
-            invariantes y desconfiar de las soluciones que solo funcionan en el caso feliz.
-          </p>
-          <p>
-            Como desarrollador fullstack llevo esa misma lógica al producto: modelo los datos,
-            diseño la API, construyo la interfaz y cuido la última microinteracción. Me interesa que
-            las cosas se sientan simples por fuera porque alguien hizo el trabajo difícil por dentro.
-          </p>
-          <p>
-            Trabajo con TypeScript, React y Next.js. También con Astro, Cloudflare Workers y
-            automatizaciones que conectan IA con flujos reales, siempre con la validación y los
-            permisos del lado del código.
-          </p>
+  <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
+    <!-- Retrato -->
+    <div class="reveal lg:col-span-4" style="--reveal-delay:60ms">
+      <div class="glass relative h-full min-h-[380px] overflow-hidden rounded-[1.75rem] lg:min-h-[460px]">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(124,92,255,0.30),transparent_62%),radial-gradient(circle_at_72%_88%,rgba(45,212,255,0.16),transparent_55%)]"
+          aria-hidden="true"
+        >
         </div>
-      </div>
-
-      <div class="reveal" style="--reveal-delay:160ms">
-        <blockquote class="mt-10 border-l border-acid/70 pl-5">
-          <p class="text-balance font-display text-2xl leading-snug text-paper sm:text-3xl">
-            “La elegancia es la máxima economía de medios.”
-          </p>
-          <footer class="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-fog/80">
-            Mi forma de trabajar
-          </footer>
-        </blockquote>
-      </div>
-
-      <div class="reveal" style="--reveal-delay:240ms">
-        <div class="mt-10 grid gap-px bg-line/70 sm:grid-cols-3">
-          {
-            principles.map((principle) => (
-              <div class="group bg-ink p-5 transition-colors duration-300 hover:bg-ink-900">
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-acid/80">
-                  {principle.index}
-                </span>
-                <h3 class="mt-3 font-display text-xl text-paper">{principle.title}</h3>
-                <p class="mt-2 text-[13px] leading-relaxed text-fog">{principle.body}</p>
-              </div>
-            ))
-          }
+        <img
+          src="/profile-700.webp"
+          srcset="/profile-420.webp 420w, /profile-700.webp 700w"
+          sizes="(min-width: 1024px) 380px, 70vw"
+          width="700"
+          height="696"
+          alt="Retrato de Sergio Cruz"
+          class="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom brightness-110 drop-shadow-[0_24px_80px_rgba(124,92,255,0.35)]"
+          loading="lazy"
+          decoding="async"
+        />
+        <div
+          class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night-900 via-night-900/70 to-transparent"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="absolute inset-x-0 bottom-0 p-5">
+          <p class="text-lg font-semibold tracking-tight text-paper">{site.shortName}</p>
         </div>
       </div>
     </div>
 
+    <!-- Perfil profesional -->
     <div class="reveal lg:col-span-5" style="--reveal-delay:140ms">
-      <div class="relative border border-line bg-ink-900/60">
-        <span class="absolute -left-px -top-px size-3 border-l border-t border-acid" aria-hidden="true"></span>
-        <span class="absolute -bottom-px -right-px size-3 border-b border-r border-acid" aria-hidden="true"></span>
-
-        <div class="flex items-center justify-between border-b border-line px-5 py-3">
-          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-fog">Ficha / 001</span>
-          <span class="font-mono text-[11px] text-fog/80">SC—26</span>
+      <div class="glass glass-hover flex h-full flex-col rounded-[1.75rem] p-7 sm:p-9">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-aqua" aria-hidden="true">
+          Perfil profesional
+        </span>
+        <div class="mt-5 space-y-5 text-pretty text-[15px] leading-relaxed text-mist">
+          <p>
+            El criterio de trabajo consiste en descomponer cada problema, identificar sus
+            invariantes y validar la solución más allá del caso habitual, antes de escribir código.
+          </p>
+          <p>
+            Ese mismo criterio se aplica al desarrollo de productos digitales: se modelan los datos,
+            se diseñan las interfaces y se cuida cada interacción, de modo que el sistema se perciba
+            simple porque su complejidad fue resuelta durante el diseño.
+          </p>
         </div>
 
-        <dl class="divide-y divide-line/70">
+        <blockquote class="mt-auto pt-9">
+          <p class="text-balance font-display text-2xl italic leading-snug text-paper sm:text-[1.7rem]">
+            “La elegancia es la <span class="text-gradient">máxima economía de medios</span>.”
+          </p>
+          <footer class="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
+            Principio de trabajo
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- Ficha técnica -->
+    <div class="reveal lg:col-span-3" style="--reveal-delay:220ms">
+      <div class="glass glass-hover relative h-full overflow-hidden rounded-[1.75rem] p-6">
+        <div
+          class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-grape/20 blur-[70px]"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="relative flex items-center justify-between">
+          <span class="label">Ficha técnica</span>
+          <span class="font-mono text-[11px] text-faint">SC—26</span>
+        </div>
+
+        <dl class="relative mt-5 divide-y divide-white/[0.07]">
           {
             ficha.map((row) => (
-              <div class="grid grid-cols-[92px_1fr] gap-4 px-5 py-3.5">
-                <dt class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog/80">
+              <div class="grid grid-cols-[88px_1fr] gap-3 py-3">
+                <dt class="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
                   {row.label}
                 </dt>
-                <dd class="text-[13px] leading-snug text-paper/90">{row.value}</dd>
+                <dd class="text-[12px] leading-snug text-paper/90">{row.value}</dd>
               </div>
             ))
           }
         </dl>
 
-        <div class="flex items-center justify-between gap-4 border-t border-line bg-ink-950/50 px-5 py-4">
-          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-fog/80">
-            f : problema ↦ producto
-          </span>
-          <span class="flex items-center gap-1.5">
-            <span class="size-1.5 rounded-full bg-acid"></span>
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-fog">online</span>
-          </span>
-        </div>
-      </div>
-
-      <div class="mt-6 flex items-start gap-3 border border-line/70 p-4">
-        <span class="mt-1 font-mono text-[11px] text-acid">↳</span>
-        <p class="text-[13px] leading-relaxed text-fog">
-          Si el problema está bien definido, el código deja de ser el problema. Ahí empieza la parte
-          interesante.
-        </p>
       </div>
     </div>
+  </div>
+
+  <!-- Principios -->
+  <div class="mt-5 grid gap-5 sm:grid-cols-3">
+    {
+      principles.map((principle, index) => (
+        <div class="reveal" style={`--reveal-delay:${200 + index * 80}ms`}>
+          <div class="glass glass-hover group h-full rounded-[1.75rem] p-6 sm:p-7">
+            <div class="flex items-start justify-between">
+              <span
+                class="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-grape/30 to-aqua/20 font-display text-xl italic text-paper ring-1 ring-white/10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
+                aria-hidden="true"
+              >
+                {principle.symbol}
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                {principle.index}
+              </span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-paper">{principle.title}</h3>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-mist">{principle.body}</p>
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>
