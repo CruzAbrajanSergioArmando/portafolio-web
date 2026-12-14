@@ -24,7 +24,13 @@
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SPACING = 72;
-    const N = 4; // retícula: coordenadas enteras en [-N, N] por eje
+    // En móvil se reduce la carga por fotograma (menos líneas de la retícula,
+    // pasos más largos, DPR 1 y ~30 fps): el movimiento es lento y no se
+    // percibe pérdida, pero el scroll deja de tironear.
+    let isMobile = window.matchMedia('(max-width: 768px)').matches;
+    let N = isMobile ? 3 : 4; // retícula: coordenadas enteras en [-N, N] por eje
+    let lineStep = isMobile ? 64 : 48;
+    let lastFrame = 0;
     const U = 100; // longitud de los vectores base dibujados
     const DIST = 1000; // distancia de la cámara (proyección perspectívica)
     const FOCAL = 1000;
@@ -149,15 +155,15 @@
           const stroke = j === 0 && k === 0 ? axisColor : lineColor;
           // Líneas paralelas al eje x
           ctx.strokeStyle = stroke;
-          pathLine(m, t, -E, j * SPACING, k * SPACING, E, j * SPACING, k * SPACING, 48);
+          pathLine(m, t, -E, j * SPACING, k * SPACING, E, j * SPACING, k * SPACING, lineStep);
           ctx.stroke();
           // Líneas paralelas al eje y
           ctx.strokeStyle = stroke;
-          pathLine(m, t, j * SPACING, -E, k * SPACING, j * SPACING, E, k * SPACING, 48);
+          pathLine(m, t, j * SPACING, -E, k * SPACING, j * SPACING, E, k * SPACING, lineStep);
           ctx.stroke();
           // Líneas paralelas al eje z
           ctx.strokeStyle = stroke;
-          pathLine(m, t, j * SPACING, k * SPACING, -E, j * SPACING, k * SPACING, E, 48);
+          pathLine(m, t, j * SPACING, k * SPACING, -E, j * SPACING, k * SPACING, E, lineStep);
           ctx.stroke();
         }
       }
@@ -197,7 +203,7 @@
       ctx.lineWidth = 1;
       for (const plane of planes) {
         ctx.beginPath();
-        for (let a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / 28) {
+        for (let a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / (isMobile ? 20 : 28)) {
           const [x, y, z] = plane(a);
           const [sx, sy] = project(m, x, y, z, t);
           if (a === 0) ctx.moveTo(sx, sy);
@@ -264,7 +270,10 @@
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      isMobile = window.matchMedia('(max-width: 768px)').matches;
+      N = isMobile ? 3 : 4;
+      lineStep = isMobile ? 64 : 48;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -272,7 +281,11 @@
     }
 
     function frame(now) {
-      draw(now);
+      // ~30 fps en móvil: la animación es lenta y continua, sin tirones de scroll
+      if (!isMobile || now - lastFrame >= 33) {
+        lastFrame = now;
+        draw(now);
+      }
       raf = requestAnimationFrame(frame);
     }
 

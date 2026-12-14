@@ -1,6 +1,8 @@
 ---
 import SectionHeader from '../ui/SectionHeader.astro';
 import ProjectMedia from '../project/ProjectMedia.astro';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
 import { projects } from '../../data/projects';
 ---
 
@@ -47,15 +49,10 @@ import { projects } from '../../data/projects';
                   <button
                     type="button"
                     data-dialog-open={project.slug}
-                    class="group/title inline-flex items-baseline gap-3 text-left text-4xl font-semibold leading-none tracking-[-0.03em] text-paper transition-colors hover:text-grape-light sm:text-[2.9rem]"
+                    class="group/title inline-flex items-center gap-2.5 text-left text-4xl font-semibold leading-none tracking-[-0.03em] text-paper transition-colors hover:text-grape-light sm:text-[2.9rem]"
                   >
                     {project.title}
-                    <span
-                      class="text-xl text-faint transition-all duration-300 group-hover/title:-translate-y-1 group-hover/title:translate-x-1 group-hover/title:text-aqua"
-                      aria-hidden="true"
-                    >
-                      ↗
-                    </span>
+                    <ArrowUpRightIcon class="size-5 shrink-0 text-faint transition-all duration-300 group-hover/title:-translate-y-1 group-hover/title:translate-x-1 group-hover/title:text-aqua sm:size-6" />
                   </button>
                 </h3>
 
@@ -74,7 +71,7 @@ import { projects } from '../../data/projects';
                 <div class="mt-7 flex flex-wrap items-center gap-3">
                   <button type="button" data-dialog-open={project.slug} class="btn btn-primary btn-sm">
                     Caso de estudio
-                    <span aria-hidden="true">→</span>
+                    <ArrowIcon />
                   </button>
 
                   {project.links.map((link) => (
@@ -85,7 +82,7 @@ import { projects } from '../../data/projects';
                       class="btn btn-ghost btn-sm"
                     >
                       {link.label}
-                      <span aria-hidden="true">↗</span>
+                      <ArrowUpRightIcon />
                     </a>
                   ))}
                 </div>
@@ -219,7 +216,7 @@ import { projects } from '../../data/projects';
                           class="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2.5 text-xs text-mist transition-colors hover:border-aqua/40 hover:text-paper"
                         >
                           {link.label}
-                          <span class="font-mono text-[11px] text-aqua">↗</span>
+                          <ArrowUpRightIcon class="size-3.5 shrink-0 text-aqua" />
                         </a>
                       ))}
                     </div>
@@ -234,7 +231,7 @@ import { projects } from '../../data/projects';
 
                 <a href="#contacto" data-close-goto="contacto" class="btn btn-primary mt-3 w-full">
                   Contactar
-                  <span aria-hidden="true">→</span>
+                  <ArrowIcon />
                 </a>
               </aside>
             </div>

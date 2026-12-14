@@ -1,5 +1,6 @@
 ---
 import { site } from '../../config/site';
+import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
 
 const socials = [
   { label: 'GitHub', detail: 'github.com/CruzAbrajanSergioArmando', href: site.github },
@@ -74,7 +75,7 @@ const socials = [
                   <span class="min-w-0 flex-1 truncate font-mono text-[12px] text-paper">
                     {site.email}
                   </span>
-                  <span aria-hidden="true" class="shrink-0 text-aqua">↗</span>
+                  <ArrowUpRightIcon class="size-4 shrink-0 text-aqua" />
                 </a>
 
                 <button
@@ -111,8 +112,8 @@ const socials = [
                           {social.detail}
                         </span>
                       </span>
-                      <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] font-mono text-[11px] text-mist transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-aqua">
-                        ↗
+                      <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-mist transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-aqua">
+                        <ArrowUpRightIcon class="size-3.5" />
                       </span>
                     </a>
                   ))
