@@ -1,6 +1,12 @@
 ---
 import ArrowIcon from '../ui/ArrowIcon.astro';
 import { site } from '../../config/site';
+import { useText, type Lang } from '../../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const text = useText(lang);
+const t = text.hero;
+const cv = site.cv[lang];
 ---
 
 <section id="inicio" class="relative overflow-hidden pb-20 pt-36 sm:pt-44 lg:pb-24 lg:pt-48">
@@ -13,27 +19,31 @@ import { site } from '../../config/site';
         style="animation-delay:60ms"
       >
         <span class="font-mono text-[12px] uppercase tracking-[0.16em] text-mist">
-          {site.shortName} · {site.role}
+          {site.shortName} · {text.meta.role}
         </span>
       </div>
 
       <h1
-        class="mt-8 animate-rise text-balance text-[clamp(3rem,8.4vw,6.8rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-paper"
+        class="rich-title mt-8 animate-rise text-balance text-[clamp(3rem,8.4vw,6.8rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-paper"
         style="animation-delay:150ms"
-      >
-        De la matriz
-        <br />
-        a la{' '}
-        <em class="accent-serif text-[1.05em]">interfaz</em>.
-      </h1>
+        set:html={t.title}
+      />
 
       <p
         class="mx-auto mt-7 max-w-2xl animate-rise text-pretty text-base leading-relaxed text-mist sm:text-lg"
         style="animation-delay:260ms"
       >
-        Estudio Matemáticas Aplicadas y Computación en la UNAM y construyo productos web completos:
-        desde la tienda en línea de un taller artesanal hasta un bot de WhatsApp que toma pedidos
-        con IA.
+        {t.body}
+      </p>
+
+      <p
+        class="mt-6 flex animate-rise flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm font-medium text-paper"
+        style="animation-delay:310ms"
+      >
+        <span class="size-2 rounded-full bg-mint" aria-hidden="true"></span>
+        <span>{t.availability}</span>
+        <span class="hidden text-faint sm:inline" aria-hidden="true">·</span>
+        <span>{t.place}</span>
       </p>
 
       <div
@@ -41,11 +51,18 @@ import { site } from '../../config/site';
         style="animation-delay:360ms"
       >
         <a href="#proyectos" class="btn btn-primary">
-          Ver proyectos
+          {t.projects}
           <ArrowIcon />
         </a>
+        {
+          cv && (
+            <a href={cv} download class="btn btn-ghost">
+              {t.cv}
+            </a>
+          )
+        }
         <a href="#contacto" class="btn btn-ghost">
-          Contactar
+          {t.contact}
           <ArrowIcon />
         </a>
       </div>
@@ -53,9 +70,9 @@ import { site } from '../../config/site';
     </div>
 
     <div class="mt-14 flex animate-rise flex-col items-center gap-3" style="animation-delay:520ms">
-      <a href="#sobre-mi" class="group flex flex-col items-center gap-3" aria-label="Ir al perfil">
+      <a href="#proyectos" class="group flex flex-col items-center gap-3">
         <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-faint transition-colors group-hover:text-paper">
-          Explorar
+          {t.explore}
         </span>
         <span class="relative block h-10 w-px overflow-hidden bg-white/10">
           <span class="absolute inset-0 animate-scroll-line bg-gradient-to-b from-grape-light to-aqua"></span>

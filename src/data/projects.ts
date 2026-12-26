@@ -1,3 +1,6 @@
+import type { Lang } from '../i18n';
+import { projectsEn } from './projects.en';
+
 export type ProjectLink = {
   label: string;
   href: string;
@@ -46,10 +49,47 @@ export type Project = {
   };
 };
 
-export const projects: Project[] = [
+const projects: Project[] = [
+  {
+    slug: 'pedidos-bot',
+    index: '01',
+    title: 'Pedidos Bot',
+    category: 'Automatización · IA aplicada',
+    year: '2026',
+    role: 'Arquitectura y desarrollo',
+    tagline:
+      'Un bot de WhatsApp que convierte mensajes sueltos en pedidos validados y consultables.',
+    summary:
+      'Bot para una panadería que recibe pedidos por WhatsApp, extrae los datos con IA, los valida en código y los guarda en una base serverless. El personal consulta y cancela pedidos sin salir del chat.',
+    stack: [
+      'Cloudflare Workers',
+      'D1 / SQLite',
+      'WhatsApp Cloud API',
+      'Gemini',
+      'Wrangler',
+    ],
+    links: [],
+    note: 'Proyecto privado en producción. El código no es público.',
+    media: {
+      kind: 'diagram',
+      label: 'pedidos-bot / flujo',
+    },
+    caseStudy: {
+      challenge:
+        'Los pedidos llegaban por WhatsApp y se perdían entre conversaciones. El personal —sin otra app ni capacitación técnica— necesitaba consultarlos por día de entrega y detectar errores antes de confirmar.',
+      solution:
+        'Un Worker recibe el webhook de WhatsApp Cloud API, verifica la firma, deduplica mensajes y usa IA solo para extraer datos estructurados. La validación, los permisos y la máquina de estados viven en código; el pedido se guarda en D1 únicamente después de una confirmación explícita.',
+      highlights: [
+        'Separación estricta: la IA extrae, el código valida. Nunca al revés.',
+        'Roles por número: el personal consulta y cancela; cada cliente solo ve lo suyo.',
+        'Fechas relativas, anticipación mínima y catálogo validados de forma determinista.',
+        'Serverless de punta a punta: Cloudflare Workers, D1 y control de costos de mensajes.',
+      ],
+    },
+  },
   {
     slug: 'gabigurumis',
-    index: '01',
+    index: '02',
     title: 'Gabigurumis',
     category: 'E-commerce artesanal',
     year: '2026',
@@ -87,43 +127,6 @@ export const projects: Project[] = [
         'Mensaje de pedido generado automáticamente: menos idas y vueltas, menos errores.',
         'Diseño accesible: foco visible, navegación por teclado y soporte para reduced motion.',
         'Textura, animaciones y tono artesanal sin sacrificar legibilidad ni rendimiento.',
-      ],
-    },
-  },
-  {
-    slug: 'pedidos-bot',
-    index: '02',
-    title: 'Pedidos Bot',
-    category: 'Automatización · IA aplicada',
-    year: '2026',
-    role: 'Arquitectura y desarrollo',
-    tagline:
-      'Un bot de WhatsApp que convierte mensajes sueltos en pedidos validados y consultables.',
-    summary:
-      'Bot para una panadería que recibe pedidos por WhatsApp, extrae los datos con IA, los valida en código y los guarda en una base serverless. El personal consulta y cancela pedidos sin salir del chat.',
-    stack: [
-      'Cloudflare Workers',
-      'D1 / SQLite',
-      'WhatsApp Cloud API',
-      'Gemini',
-      'Wrangler',
-    ],
-    links: [],
-    note: 'Proyecto privado en producción. El código no es público.',
-    media: {
-      kind: 'diagram',
-      label: 'pedidos-bot / flujo',
-    },
-    caseStudy: {
-      challenge:
-        'Los pedidos llegaban por WhatsApp y se perdían entre conversaciones. El personal —sin otra app ni capacitación técnica— necesitaba consultarlos por día de entrega y detectar errores antes de confirmar.',
-      solution:
-        'Un Worker recibe el webhook de WhatsApp Cloud API, verifica la firma, deduplica mensajes y usa IA solo para extraer datos estructurados. La validación, los permisos y la máquina de estados viven en código; el pedido se guarda en D1 únicamente después de una confirmación explícita.',
-      highlights: [
-        'Separación estricta: la IA extrae, el código valida. Nunca al revés.',
-        'Roles por número: el personal consulta y cancela; cada cliente solo ve lo suyo.',
-        'Fechas relativas, anticipación mínima y catálogo validados de forma determinista.',
-        'Serverless de punta a punta: Cloudflare Workers, D1 y control de costos de mensajes.',
       ],
     },
   },
@@ -183,3 +186,18 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export function getProjects(lang: Lang): Project[] {
+  if (lang === 'es') return projects;
+  return projects.map((project) => {
+    const { mediaLabel, mediaAlt, linkLabels, ...text } = projectsEn[project.slug];
+    const media = { ...project.media, label: mediaLabel };
+    if (media.kind === 'image' && mediaAlt) media.alt = mediaAlt;
+    return {
+      ...project,
+      ...text,
+      media,
+      links: project.links.map((link, i) => ({ ...link, label: linkLabels[i] })),
+    };
+  });
+}

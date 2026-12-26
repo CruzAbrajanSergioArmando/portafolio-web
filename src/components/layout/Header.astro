@@ -1,8 +1,13 @@
 ---
-import { nav } from '../../config/nav';
 import { site } from '../../config/site';
 import ArrowIcon from '../ui/ArrowIcon.astro';
 import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
+import { homePath, otherLang, useText, type Lang } from '../../i18n';
+
+const { lang, alternate } = Astro.props as { lang: Lang; alternate?: string };
+const t = useText(lang).nav;
+const home = homePath(lang);
+const nav = t.items.map((item) => ({ ...item, href: `${home}#${item.id}` }));
 ---
 
 <header class="fixed inset-x-0 top-0 z-50">
@@ -19,7 +24,7 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
       id="header-bar"
       class="header-bar relative flex h-14 items-center justify-between gap-4 rounded-full py-2 pl-3 pr-2 sm:gap-6 sm:pl-4"
     >
-      <a id="brand-link" href="/#inicio" class="group -ml-1 flex min-w-0 items-center gap-2.5 px-1 py-1 sm:gap-3" aria-label="Sergio Cruz — ir al inicio">
+      <a id="brand-link" href={`${home}#inicio`} class="group -ml-1 flex min-w-0 items-center gap-2.5 px-1 py-1 sm:gap-3" aria-label={t.home}>
         <span
           class="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-grape via-grape-dark to-aqua shadow-glow transition-transform duration-300 group-hover:scale-105"
         >
@@ -28,17 +33,17 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
         <span class="leading-tight">
           <span class="block whitespace-nowrap text-[13px] font-semibold tracking-tight text-paper">Sergio Cruz</span>
           <span class="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-mist min-[420px]:block">
-            Fullstack · Matemáticas
+            {t.tagline}
           </span>
         </span>
       </a>
 
-      <nav id="main-nav" aria-label="Navegación principal" class="relative hidden items-center p-1 lg:flex">
+      <nav id="main-nav" aria-label={t.main} class="relative hidden items-center p-1 lg:flex">
         {
           nav.map((item) => (
             <a
               href={item.href}
-              data-nav-link={item.href.replace('/#', '')}
+              data-nav-link={item.id}
               class="nav-link relative z-10 rounded-full px-3.5 py-2 text-[13px] font-medium text-mist transition-colors duration-300 hover:text-paper"
             >
               <span class="nav-index mr-1.5 font-mono text-[10px] text-faint transition-colors duration-300">
@@ -52,13 +57,28 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
       </nav>
 
       <div class="flex items-center gap-2.5">
+        {
+          alternate && (
+            <a
+              href={alternate}
+              hreflang={otherLang(lang)}
+              lang={otherLang(lang)}
+              aria-label={t.language}
+              title={t.language}
+              class="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.05] font-mono text-[12px] font-medium text-paper transition-colors hover:border-grape-light/60 hover:text-grape-light"
+            >
+              {otherLang(lang).toUpperCase()}
+            </a>
+          )
+        }
+
         <button
           id="theme-toggle"
           type="button"
           class="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-paper transition-colors hover:border-grape-light/60 hover:text-grape-light"
-          aria-label="Cambiar entre tema claro y oscuro"
+          aria-label={t.theme}
           aria-pressed="false"
-          title="Tema claro / oscuro"
+          title={t.theme}
         >
           <svg
             class="theme-icon-sun size-[18px]"
@@ -87,8 +107,8 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
           </svg>
         </button>
 
-        <a href="/#contacto" class="btn btn-primary btn-sm hidden sm:inline-flex">
-          Contactar
+        <a href={`${home}#contacto`} class="btn btn-primary btn-sm hidden sm:inline-flex">
+          {t.contact}
           <ArrowIcon />
         </a>
 
@@ -96,7 +116,9 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
           id="menu-toggle"
           type="button"
           class="relative grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-paper transition-colors hover:border-grape-light/60 hover:text-grape-light lg:hidden"
-          aria-label="Abrir menú"
+          aria-label={t.open}
+          data-open={t.open}
+          data-close={t.close}
           aria-expanded="false"
           aria-controls="menu-movil"
         >
@@ -115,7 +137,7 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
     class="fixed inset-0 z-0 flex flex-col bg-night-950/[0.97] pt-28 backdrop-blur-2xl lg:hidden"
   >
     <div class="bg-graph mask-radial absolute inset-0 opacity-60" aria-hidden="true"></div>
-    <nav aria-label="Menú móvil" class="container-wide relative flex flex-1 flex-col justify-center py-8">
+    <nav aria-label={t.mobile} class="container-wide relative flex flex-1 flex-col justify-center py-8">
       <ul class="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] px-5 backdrop-blur">
         {
           nav.map((item, index) => (
@@ -342,7 +364,7 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
     prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Cerrar menú');
+    toggle.setAttribute('aria-label', toggle.dataset.close);
     menu.removeAttribute('inert');
     menu.classList.add('is-open');
     document.addEventListener('keydown', onKeyDown);
@@ -357,7 +379,7 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
     isOpen = false;
     document.body.style.overflow = prevOverflow;
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Abrir menú');
+    toggle.setAttribute('aria-label', toggle.dataset.open);
     menu.classList.remove('is-open');
     menu.setAttribute('inert', '');
     document.removeEventListener('keydown', onKeyDown);
@@ -392,6 +414,8 @@ import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
   // desplaza la página; se sube con scrollTo y se conserva el hash.
   const brandLink = document.getElementById('brand-link');
   brandLink?.addEventListener('click', (event) => {
+    // En las páginas de proyecto el enlace navega con normalidad.
+    if (!document.getElementById('inicio')) return;
     event.preventDefault();
     if (isOpen) closeMenu(false);
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

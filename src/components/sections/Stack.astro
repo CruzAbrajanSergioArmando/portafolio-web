@@ -1,21 +1,19 @@
 ---
 import SectionHeader from '../ui/SectionHeader.astro';
 import { stack } from '../../data/stack';
+import { getProjects } from '../../data/projects';
+import { projectPath, useText, type Lang } from '../../i18n';
 
-const symbols = ['{ ; }', '</>', 'ƒ datos', '∫ tools'];
+const { lang } = Astro.props as { lang: Lang };
+const t = useText(lang).stack;
+const projects = getProjects(lang);
+
+const symbols = ['{ ; }', '</>', 'ƒ(x)', '∫ dx'];
 ---
 
 <section id="stack" class="section-shell">
   <div class="reveal">
-    <SectionHeader index="03" label="Stack" meta="Herramientas" formula="v = a₁v₁ + a₂v₂">
-      <Fragment slot="title">
-        Herramientas para <em class="accent-serif">pensar</em> y construir.
-      </Fragment>
-      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-mist md:col-span-4 md:justify-self-end">
-        La selección tecnológica se realiza en función del problema. A continuación se presenta el
-        conjunto de herramientas utilizadas actualmente.
-      </p>
-    </SectionHeader>
+    <SectionHeader index="02" label={t.label} meta={t.meta} formula="v = a₁v₁ + a₂v₂" title={t.title} description={t.body} />
   </div>
 
   <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
@@ -24,15 +22,7 @@ const symbols = ['{ ; }', '</>', 'ƒ datos', '∫ tools'];
         <div class="lg:sticky lg:top-32">
           <div class="glass glass-hover rounded-[1.75rem] p-7 sm:p-8">
             <div class="space-y-4 text-sm leading-relaxed text-mist">
-              <p>
-                Cada herramienta se selecciona conforme a los requerimientos del proyecto, con
-                prioridad en la simplicidad de la arquitectura y la facilidad de mantenimiento.
-              </p>
-              <p>
-                Asimismo, se integran interfaces de programación de inteligencia artificial bajo un
-                criterio definido:
-                <strong class="font-semibold text-paper"> la IA propone, el código valida</strong>.
-              </p>
+              {t.intro.map((html) => <p class="[&_strong]:font-semibold [&_strong]:text-paper" set:html={html} />)}
             </div>
 
           </div>
@@ -55,7 +45,7 @@ const symbols = ['{ ; }', '</>', 'ƒ datos', '∫ tools'];
                       {symbols[index]}
                     </span>
                     <h3 class="mt-2.5 text-lg font-semibold tracking-tight text-paper">
-                      {group.title}
+                      {t.groups[index]}
                     </h3>
                   </div>
                   <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-faint">
@@ -66,10 +56,23 @@ const symbols = ['{ ; }', '</>', 'ƒ datos', '∫ tools'];
                 <ul class="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li>
-                      <span class="chip">{item}</span>
+                      <span class="chip">{item === 'aiApis' ? t.aiApis : item}</span>
                     </li>
                   ))}
                 </ul>
+
+                <p class="mt-5 text-[13px] leading-relaxed text-mist">
+                  {t.usedIn}:{' '}
+                  {projects
+                    .filter((project) => group.projects.includes(project.slug))
+                    .map((project, i) => (
+                      <Fragment>
+                        {i > 0 && ', '}
+                        <a href={projectPath(lang, project.slug)} class="font-medium text-grape-light underline underline-offset-4">{project.title}</a>
+                      </Fragment>
+                    ))}
+                  {group.thisSite && `, ${t.thisSite}`}
+                </p>
               </div>
             </div>
           ))
@@ -80,8 +83,7 @@ const symbols = ['{ ; }', '</>', 'ƒ datos', '∫ tools'];
         <div class="mt-6 flex items-start justify-center gap-3 text-center">
           <p class="max-w-md text-[13px] leading-relaxed text-faint">
             <span class="mr-1.5 font-mono text-aqua" aria-hidden="true">↳</span>
-            Si tu proyecto necesita algo fuera de esta lista, lo investigo y te digo a tiempo si no
-            es viable.
+            {t.note}
           </p>
         </div>
       </div>

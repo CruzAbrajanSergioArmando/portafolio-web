@@ -12,8 +12,10 @@ Portafolio profesional de **Sergio Armando Cruz Abraján**, estudiante de la Lic
 - **Fondo animado global de álgebra lineal**: una matriz compuesta 3×3 que varía lentamente (rotaciones en los tres ejes, cizalla y escala) transforma en canvas, con torsión suave y proyección perspectívica, la retícula de R³, el cubo y la esfera unidad y los vectores base e₁, e₂ y e₃, detrás de todo el contenido (`BackgroundField`), con pausa ante pestaña oculta y fotograma estático ante `prefers-reduced-motion` o en móvil (≤768px, donde se dibuja una sola vez como imagen de fondo para agilizar la carga y el scroll). El retrato se presenta en la sección Perfil junto con la ficha académica.
 - **Tema claro/oscuro**: botón sol/luna en el header; los tokens de color son variables CSS (`--c-night-*`, `--c-paper`, `--c-mist`, `--c-faint`, `--c-white`) y `data-theme="light"` en `<html>` invierte la paleta completa. La preferencia se guarda en `localStorage` y se aplica antes del primer render sin destellos.
 - **Animaciones con propósito**: reveals con desenfoque al hacer scroll, entrada escalonada del hero, progreso de lectura y microinteracciones en tarjetas y botones; todo desactivado o reducido con `prefers-reduced-motion`.
-- **Casos de estudio en `<dialog>` nativo**: reto, solución, decisiones y stack de cada proyecto; el navegador aporta foco atrapado, cierre con `Escape`, backdrop y restauración del foco. En móvil, la lista de proyectos se muestra solo con texto y la imagen/vista de cada proyecto aparece únicamente dentro de su caso de estudio. Los enlaces de cada proyecto apuntan a la página publicada (`kind: 'live'`) o al repositorio de Git (`kind: 'code'`).
-- **Astro puro, sin framework de UI**: las secciones se renderizan en servidor y la interactividad son scripts vanilla pequeños (menú móvil con foco atrapado, indicador de sección activa tipo píldora, dialogs, copiar correo, reveals).
+- **Una página por proyecto**: reto, solución, decisiones y stack, con enlace propio (`/proyectos/<slug>/` y `/en/projects/<slug>/`). En móvil, la lista de proyectos se muestra solo con texto y la imagen/vista aparece en la página del proyecto. Los enlaces de cada proyecto apuntan a la página publicada (`kind: 'live'`) o al repositorio de Git (`kind: 'code'`).
+- **Español e inglés**: los textos viven en `src/i18n/es.ts` y `src/i18n/en.ts`, y los proyectos en `src/data/projects.ts` y `projects.en.ts`. `hreflang` y `sitemap.xml` se generan solos.
+- **CV opcional**: el botón aparece al indicar la ruta del PDF en `cv` dentro de `src/config/site.ts`.
+- **Astro puro, sin framework de UI**: las secciones se renderizan en servidor y la interactividad son scripts vanilla pequeños (menú móvil con foco atrapado, indicador de sección activa tipo píldora, copiar correo, reveals).
 - **Accesibilidad**: HTML semántico, enlace para saltar al contenido, foco visible, navegación por teclado, textos alternativos y contraste cuidado.
 - **Contenido real**: nombre, correo, GitHub, LinkedIn y proyectos verificados. Sin métricas ni experiencia inventadas.
 - **Rendimiento**: imágenes WebP responsive con `srcset`, retrato recortado con alfa (~30 KB), HTML con el contenido de los casos ya renderizado (indexable sin JS).
@@ -44,12 +46,13 @@ Portafolio profesional de **Sergio Armando Cruz Abraján**, estudiante de la Lic
 │   │   ├── layout/             # Header píldora y Footer
 │   │   ├── project/            # Media y diagramas de proyectos
 │   │   ├── sections/           # Hero, About, Projects, Stack, Contact
-│   │   ├── ui/                 # SectionHeader, Marquee, iconos
+│   │   ├── ui/                 # SectionHeader, iconos
 │   │   └── visuals/            # Fondo animado global (canvas)
-│   ├── config/                 # Datos del sitio y navegación
+│   ├── config/                 # Datos del sitio
 │   ├── data/                   # Proyectos y stack
+│   ├── i18n/                   # Textos en español e inglés
 │   ├── layouts/                # BaseLayout con metadatos y JSON-LD
-│   ├── pages/                  # Home y 404
+│   ├── pages/                  # Inicio, proyectos, versión /en, sitemap y 404
 │   └── styles/                 # Sistema de diseño (glass, grafos, degradados)
 └── astro.config.mjs
 ```
