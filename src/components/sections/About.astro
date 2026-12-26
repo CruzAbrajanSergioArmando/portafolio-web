@@ -1,50 +1,15 @@
 ---
 import SectionHeader from '../ui/SectionHeader.astro';
 import { site } from '../../config/site';
+import { useText, type Lang } from '../../i18n';
 
-const ficha = [
-  { label: 'Nombre', value: site.name },
-  { label: 'Formación', value: site.education },
-  { label: 'Institución', value: 'Facultad de Estudios Superiores Acatlán, UNAM' },
-  { label: 'Situación', value: 'Cursando la licenciatura' },
-  { label: 'Rol', value: site.role },
-  { label: 'Enfoque', value: site.focus },
-  { label: 'Disponibilidad', value: site.availability },
-];
-
-const principles = [
-  {
-    symbol: '√x',
-    index: 'A.01',
-    title: 'Claridad',
-    body: 'El código y las interfaces deben comprenderse sin documentación adicional. Si un componente requiere una explicación excesiva, aún no está correctamente resuelto.',
-  },
-  {
-    symbol: '∀',
-    index: 'A.02',
-    title: 'Rigor',
-    body: 'Los casos límite no se corrigen de forma improvisada: se modelan desde el inicio. La validación reside en el código, mediante mecanismos deterministas y verificables.',
-  },
-  {
-    symbol: 'ε',
-    index: 'A.03',
-    title: 'Detalle',
-    body: 'Una transición, un estado vacío o un mensaje de error también forman parte del diseño. En esos detalles se evidencia la atención prestada a la persona usuaria.',
-  },
-];
+const { lang } = Astro.props as { lang: Lang };
+const t = useText(lang).about;
 ---
 
 <section id="sobre-mi" class="section-shell">
   <div class="reveal">
-    <SectionHeader index="01" label="Perfil" meta="Currículum" formula="T(v) = Av">
-      <Fragment slot="title">
-        Rigor <em class="accent-serif">matemático</em> aplicado al desarrollo de{' '}
-        <em class="accent-serif">software</em>.
-      </Fragment>
-      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-mist md:col-span-4 md:justify-self-end">
-        Reducir la complejidad mediante modelos claros y verificables.
-      </p>
-    </SectionHeader>
+    <SectionHeader index="03" label={t.label} meta={t.meta} formula="T(v) = Av" title={t.title} description={t.body} />
   </div>
 
   <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
@@ -62,7 +27,7 @@ const principles = [
           sizes="(min-width: 1024px) 380px, 70vw"
           width="700"
           height="696"
-          alt="Retrato de Sergio Cruz"
+          alt={t.portrait}
           class="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom brightness-110 drop-shadow-[0_24px_80px_rgba(124,92,255,0.35)]"
           loading="lazy"
           decoding="async"
@@ -82,26 +47,16 @@ const principles = [
     <div class="reveal lg:col-span-5" style="--reveal-delay:140ms">
       <div class="glass glass-hover flex h-full flex-col rounded-[1.75rem] p-7 sm:p-9">
         <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-aqua" aria-hidden="true">
-          Perfil profesional
+          {t.heading}
         </span>
         <div class="mt-5 space-y-5 text-pretty text-[15px] leading-relaxed text-mist">
-          <p>
-            El criterio de trabajo consiste en descomponer cada problema, identificar sus
-            invariantes y validar la solución más allá del caso habitual, antes de escribir código.
-          </p>
-          <p>
-            Ese mismo criterio se aplica al desarrollo de productos digitales: se modelan los datos,
-            se diseñan las interfaces y se cuida cada interacción, de modo que el sistema se perciba
-            simple porque su complejidad fue resuelta durante el diseño.
-          </p>
+          {t.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
 
         <blockquote class="mt-auto pt-9">
-          <p class="text-balance font-display text-2xl italic leading-snug text-paper sm:text-[1.7rem]">
-            “La elegancia es la <span class="text-gradient">máxima economía de medios</span>.”
-          </p>
+          <p class="text-balance font-display text-2xl italic leading-snug text-paper sm:text-[1.7rem]" set:html={t.quote} />
           <footer class="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
-            Principio de trabajo
+            {t.quoteSource}
           </footer>
         </blockquote>
       </div>
@@ -116,18 +71,18 @@ const principles = [
         >
         </div>
         <div class="relative flex items-center justify-between">
-          <span class="label">Ficha técnica</span>
+          <span class="label">{t.facts}</span>
           <span class="font-mono text-[11px] text-faint">SC—26</span>
         </div>
 
         <dl class="relative mt-5 divide-y divide-white/[0.07]">
           {
-            ficha.map((row) => (
+            t.rows.map(([label, value]) => (
               <div class="grid grid-cols-[88px_1fr] gap-3 py-3">
                 <dt class="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
-                  {row.label}
+                  {label}
                 </dt>
-                <dd class="text-[12px] leading-snug text-paper/90">{row.value}</dd>
+                <dd class="text-[13px] leading-snug text-paper/90">{value}</dd>
               </div>
             ))
           }
@@ -135,30 +90,5 @@ const principles = [
 
       </div>
     </div>
-  </div>
-
-  <!-- Principios -->
-  <div class="mt-5 grid gap-5 sm:grid-cols-3">
-    {
-      principles.map((principle, index) => (
-        <div class="reveal" style={`--reveal-delay:${200 + index * 80}ms`}>
-          <div class="glass glass-hover group h-full rounded-[1.75rem] p-6 sm:p-7">
-            <div class="flex items-start justify-between">
-              <span
-                class="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-grape/30 to-aqua/20 font-display text-xl italic text-paper ring-1 ring-white/10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
-                aria-hidden="true"
-              >
-                {principle.symbol}
-              </span>
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-                {principle.index}
-              </span>
-            </div>
-            <h3 class="mt-6 text-xl font-semibold tracking-tight text-paper">{principle.title}</h3>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-mist">{principle.body}</p>
-          </div>
-        </div>
-      ))
-    }
   </div>
 </section>

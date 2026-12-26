@@ -4,9 +4,11 @@ interface Props {
   label: string;
   meta?: string;
   formula?: string;
+  title: string;
+  description: string;
 }
 
-const { index, label, meta, formula } = Astro.props;
+const { index, label, meta, formula, title, description } = Astro.props;
 ---
 
 <header>
@@ -40,10 +42,11 @@ const { index, label, meta, formula } = Astro.props;
 
   <div class="mt-9 grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
     <h2
-      class="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-paper sm:text-5xl lg:text-[3.4rem] md:col-span-8"
-    >
-      <slot name="title" />
-    </h2>
-    <slot name="description" />
+      class="rich-title text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-paper sm:text-5xl lg:text-[3.4rem] md:col-span-8"
+      set:html={title}
+    />
+    <p class="max-w-md text-pretty text-[15px] leading-relaxed text-mist md:col-span-4 md:justify-self-end">
+      {description}
+    </p>
   </div>
 </header>

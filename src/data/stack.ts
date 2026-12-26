@@ -1,31 +1,21 @@
+// Los títulos de grupo y 'aiApis' se traducen en src/i18n. `projects` enlaza cada
+// grupo con los proyectos donde se puede comprobar su uso.
 export const stack = [
   {
-    title: 'Lenguajes',
     items: ['TypeScript', 'JavaScript', 'Python', 'SQL'],
+    projects: ['pedidos-bot', 'gabigurumis', 'snake-pro'],
   },
   {
-    title: 'Frontend',
-    items: [
-      'React',
-      'Next.js',
-      'Astro',
-      'Tailwind CSS',
-      'Framer Motion',
-      'Canvas API',
-    ],
+    items: ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Framer Motion', 'Canvas API'],
+    projects: ['gabigurumis', 'snake-pro'],
+    thisSite: true,
   },
   {
-    title: 'Backend & datos',
-    items: [
-      'Node.js',
-      'Cloudflare Workers',
-      'D1 / SQLite',
-      'REST APIs',
-      'WhatsApp Cloud API',
-    ],
+    items: ['Node.js', 'Cloudflare Workers', 'D1 / SQLite', 'REST APIs', 'WhatsApp Cloud API'],
+    projects: ['pedidos-bot'],
   },
   {
-    title: 'Herramientas',
-    items: ['Git', 'GitHub', 'Vercel', 'Wrangler', 'LaTeX', 'APIs de IA'],
+    items: ['Git', 'GitHub', 'Vercel', 'Wrangler', 'LaTeX', 'aiApis'],
+    projects: ['pedidos-bot'],
   },
-] as const;
+];

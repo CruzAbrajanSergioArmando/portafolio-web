@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './sections/Hero.astro';
+import Projects from './sections/Projects.astro';
+import Stack from './sections/Stack.astro';
+import About from './sections/About.astro';
+import Contact from './sections/Contact.astro';
+import { homePath, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<BaseLayout lang={lang} paths={{ es: homePath('es'), en: homePath('en') }}>
+  <Hero lang={lang} />
+  <Projects lang={lang} />
+  <Stack lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

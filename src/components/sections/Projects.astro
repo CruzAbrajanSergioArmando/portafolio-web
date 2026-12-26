@@ -3,20 +3,17 @@ import SectionHeader from '../ui/SectionHeader.astro';
 import ProjectMedia from '../project/ProjectMedia.astro';
 import ArrowIcon from '../ui/ArrowIcon.astro';
 import ArrowUpRightIcon from '../ui/ArrowUpRightIcon.astro';
-import { projects } from '../../data/projects';
+import { getProjects } from '../../data/projects';
+import { projectPath, useText, type Lang } from '../../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useText(lang).projects;
+const projects = getProjects(lang);
 ---
 
 <section id="proyectos" class="section-shell">
   <div class="reveal">
-    <SectionHeader index="02" label="Proyectos" meta="Selección" formula="Ax = b">
-      <Fragment slot="title">
-        Desarrollo orientado a la resolución de problemas <em class="accent-serif">reales</em>.
-      </Fragment>
-      <p slot="description" class="max-w-md text-pretty text-sm leading-relaxed text-mist md:col-span-4 md:justify-self-end">
-        Tres proyectos que comparten un mismo enfoque: análisis del problema, modelado y
-        construcción con atención al detalle.
-      </p>
-    </SectionHeader>
+    <SectionHeader index="01" label={t.label} meta={t.meta} formula="Ax = b" title={t.title} description={t.body} />
   </div>
 
   <div class="mt-12 space-y-6 lg:mt-16">
@@ -46,14 +43,13 @@ import { projects } from '../../data/projects';
                 </div>
 
                 <h3 class="mt-5">
-                  <button
-                    type="button"
-                    data-dialog-open={project.slug}
+                  <a
+                    href={projectPath(lang, project.slug)}
                     class="group/title inline-flex items-center gap-2.5 text-left text-4xl font-semibold leading-none tracking-[-0.03em] text-paper transition-colors hover:text-grape-light sm:text-[2.9rem]"
                   >
                     {project.title}
                     <ArrowUpRightIcon class="size-5 shrink-0 text-faint transition-all duration-300 group-hover/title:-translate-y-1 group-hover/title:translate-x-1 group-hover/title:text-aqua sm:size-6" />
-                  </button>
+                  </a>
                 </h3>
 
                 <p class="mt-4 max-w-md text-pretty text-sm leading-relaxed text-mist">
@@ -69,10 +65,10 @@ import { projects } from '../../data/projects';
                 </ul>
 
                 <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <button type="button" data-dialog-open={project.slug} class="btn btn-primary btn-sm">
-                    Caso de estudio
+                  <a href={projectPath(lang, project.slug)} class="btn btn-primary btn-sm">
+                    {t.caseStudy}
                     <ArrowIcon />
-                  </button>
+                  </a>
 
                   {project.links.map((link) => (
                     <a
@@ -89,14 +85,13 @@ import { projects } from '../../data/projects';
               </div>
 
               {/* En móvil la lista va solo con texto (más ligera y rápida de recorrer);
-                  la imagen/vista del proyecto se muestra al abrir el caso de estudio. */}
+                  la imagen/vista del proyecto se muestra en la página del caso. */}
               <div class:list={['relative hidden md:col-span-7 md:block', index % 2 === 1 && 'md:order-1']}>
-                <ProjectMedia project={project} uid={`${project.slug}-list`} />
-                <button
-                  type="button"
-                  data-dialog-open={project.slug}
-                  class="absolute inset-0 z-10 cursor-pointer rounded-[1.5rem] focus-visible:outline-offset-4"
-                  aria-label={`Ver caso de estudio: ${project.title}`}
+                <ProjectMedia project={project} uid={`${project.slug}-list`} lang={lang} />
+                <a
+                  href={projectPath(lang, project.slug)}
+                  class="absolute inset-0 z-10 rounded-[1.5rem] focus-visible:outline-offset-4"
+                  aria-label={`${t.open}: ${project.title}`}
                 />
               </div>
             </div>
@@ -106,204 +101,4 @@ import { projects } from '../../data/projects';
     }
 
   </div>
-
-  {
-    projects.map((project) => (
-      <dialog
-        class="project-dialog"
-        id={`dialog-${project.slug}`}
-        aria-labelledby={`dialog-title-${project.slug}`}
-      >
-        <div class="dialog-panel overflow-hidden rounded-[2rem] border border-white/10 bg-night-850 shadow-card">
-          <div class="sticky top-0 z-20 flex items-center justify-between border-b border-white/[0.08] bg-night-850/90 px-5 py-3.5 backdrop-blur-xl sm:px-7">
-            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
-              Caso de estudio <span class="text-aqua">/</span> {project.index}
-            </span>
-            <button
-              type="button"
-              data-dialog-close
-              class="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-mist transition-colors hover:border-grape-light/50 hover:text-paper"
-            >
-              Cerrar
-              <span
-                class="text-[11px] leading-none transition-transform group-hover:rotate-90"
-                aria-hidden="true"
-              >
-                ✕
-              </span>
-            </button>
-          </div>
-
-          <div class="p-5 sm:p-9">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
-              <span class="text-grape-light">{project.category}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.year}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.role}</span>
-            </div>
-
-            <h2
-              id={`dialog-title-${project.slug}`}
-              class="mt-4 text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-paper sm:text-5xl lg:text-6xl"
-            >
-              {project.title}
-            </h2>
-            <p class="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-mist sm:text-base">
-              {project.tagline}
-            </p>
-
-            <div class="group mt-8">
-              <ProjectMedia project={project} uid={`${project.slug}-dialog`} />
-            </div>
-
-            <div class="mt-9 grid gap-8 md:grid-cols-12">
-              <div class="md:col-span-8">
-                <div class="space-y-8">
-                  <div>
-                    <h3 class="inline-flex items-center gap-2 rounded-full bg-grape/15 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-grape-light ring-1 ring-grape/25">
-                      El reto
-                    </h3>
-                    <p class="mt-3.5 text-pretty text-sm leading-relaxed text-paper/85">
-                      {project.caseStudy.challenge}
-                    </p>
-                  </div>
-                  <div>
-                    <h3 class="inline-flex items-center gap-2 rounded-full bg-aqua/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-aqua ring-1 ring-aqua/25">
-                      La solución
-                    </h3>
-                    <p class="mt-3.5 text-pretty text-sm leading-relaxed text-paper/85">
-                      {project.caseStudy.solution}
-                    </p>
-                  </div>
-                  <div>
-                    <h3 class="inline-flex items-center gap-2 rounded-full bg-mint/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-mint ring-1 ring-mint/25">
-                      Lo que cuidé
-                    </h3>
-                    <ul class="mt-3.5 space-y-2.5">
-                      {project.caseStudy.highlights.map((highlight) => (
-                        <li class="flex gap-3 text-sm leading-relaxed text-mist">
-                          <span
-                            class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-grape/35 to-aqua/25 text-[10px] font-semibold text-paper"
-                            aria-hidden="true"
-                          >
-                            ✓
-                          </span>
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <aside class="md:col-span-4">
-                <div class="rounded-3xl border border-white/[0.08] bg-night-950/60 p-5">
-                  <h3 class="label !text-faint">Stack</h3>
-                  <ul class="mt-3.5 flex flex-wrap gap-1.5">
-                    {project.stack.map((item) => (
-                      <li>
-                        <span class="chip">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Enlaces directos del proyecto: a la página si existe
-                      (kind: 'live') o al repositorio de Git (kind: 'code').
-                      Sin botón de contacto: el contacto vive en su sección. */}
-                  {project.links.length > 0 && (
-                    <div class="mt-6 space-y-2.5">
-                      {project.links.map((link) => (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class:list={['btn w-full', link.kind === 'live' ? 'btn-primary' : 'btn-ghost']}
-                        >
-                          {link.kind === 'code' ? 'Ver repositorio' : link.label}
-                          <ArrowUpRightIcon />
-                        </a>
-                      ))}
-                    </div>
-                  )}
-
-                  {project.note && (
-                    <p
-                      class:list={[
-                        'text-[12px] leading-relaxed text-faint',
-                        project.links.length > 0
-                          ? 'mt-6 border-t border-white/[0.07] pt-4'
-                          : 'mt-6',
-                      ]}
-                    >
-                      {project.note}
-                    </p>
-                  )}
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
-      </dialog>
-    ))
-  }
 </section>
-
-<script>
-  // @ts-nocheck — script vanilla de cliente (Astro lo bundlea sin tipos)
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function closeDialog(dialog, animate = true) {
-    if (!dialog || !dialog.open) return;
-    if (animate && !reduceMotion.matches) {
-      dialog.classList.add('is-closing');
-      window.setTimeout(() => {
-        dialog.classList.remove('is-closing');
-        dialog.close();
-      }, 180);
-    } else {
-      dialog.close();
-    }
-  }
-
-  document.querySelectorAll('[data-dialog-open]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const slug = button.getAttribute('data-dialog-open');
-      const dialog = slug ? document.getElementById(`dialog-${slug}`) : null;
-      if (dialog && !dialog.open) {
-        document.body.style.overflow = 'hidden';
-        dialog.showModal();
-      }
-    });
-  });
-
-  document.querySelectorAll('dialog.project-dialog').forEach((dialog) => {
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) closeDialog(dialog);
-    });
-
-    dialog.addEventListener('close', () => {
-      document.body.style.overflow = '';
-    });
-
-    dialog.querySelectorAll('[data-dialog-close]').forEach((button) => {
-      button.addEventListener('click', () => closeDialog(dialog));
-    });
-
-    dialog.querySelectorAll('[data-close-goto]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
-        const id = link.getAttribute('data-close-goto');
-        closeDialog(dialog);
-        window.setTimeout(
-          () => {
-            document
-              .getElementById(id)
-              ?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-          },
-          reduceMotion.matches ? 0 : 200,
-        );
-      });
-    });
-  });
-</script>

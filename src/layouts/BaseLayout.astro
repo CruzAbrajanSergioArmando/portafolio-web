@@ -11,28 +11,30 @@ import AnalyticsComponent from '@vercel/analytics/astro';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const Analytics = AnalyticsComponent as any;
 import { site } from '../config/site';
+import { useText, type Lang } from '../i18n';
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
-  showCanonical?: boolean;
+  /** Ruta de esta página en cada idioma; sin ella no hay canonical ni selector de idioma. */
+  paths?: Record<Lang, string>;
 }
 
-const {
-  title: titleProp,
-  description: descriptionProp,
-  showCanonical = true,
-} = Astro.props;
+const { lang = 'es', title: titleProp, description: descriptionProp, paths } = Astro.props;
 
-const title = titleProp ?? 'Sergio Cruz — Desarrollador Fullstack & Matemáticas Aplicadas';
-const description = descriptionProp ?? site.description;
+const text = useText(lang);
+const title = titleProp ?? text.meta.title;
+const description = descriptionProp ?? text.meta.description;
+const absolute = (path: string) => new URL(path, site.url).href;
+const pageUrl = absolute(paths?.[lang] ?? '/');
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
   alternateName: site.shortName,
-  jobTitle: site.role,
+  jobTitle: text.meta.role,
   email: `mailto:${site.email}`,
   url: site.url,
   alumniOf: {
@@ -53,7 +55,7 @@ const schema = {
 ---
 
 <!DOCTYPE html>
-<html lang="es" class="bg-night-900">
+<html lang={lang} class="bg-night-900">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -74,17 +76,26 @@ const schema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    {showCanonical && <link rel="canonical" href={site.url} />}
+    {
+      paths && (
+        <>
+          <link rel="canonical" href={pageUrl} />
+          <link rel="alternate" hreflang="es" href={absolute(paths.es)} />
+          <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(paths.es)} />
+        </>
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={site.url} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={`${site.url}/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sergio Cruz — De la matriz a la interfaz" />
-    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale" content={text.meta.ogLocale} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -120,18 +131,18 @@ const schema = {
       href="#contenido"
       class="sr-only z-[90] rounded-full bg-grape-dark px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white shadow-glow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
     >
-      Saltar al contenido
+      {text.nav.skip}
     </a>
 
     <BackgroundField />
 
-    <Header />
+    <Header lang={lang} alternate={paths?.[lang === 'es' ? 'en' : 'es']} />
 
     <main id="contenido" class="relative z-10 flex-1">
       <slot />
     </main>
 
-    <Footer />
+    <Footer lang={lang} />
 
     <script is:inline>
       (() => {
