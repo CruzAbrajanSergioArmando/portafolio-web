@@ -161,138 +161,139 @@ const TOKEN =
             >
               <defs>
                 <pattern id={`${uid}-grid`} width="30" height="30" patternUnits="userSpaceOnUse">
-                  <path d="M30 0H0V30" fill="none" stroke="rgba(244,245,255,0.055)" stroke-width="1" />
+                  <path d="M30 0H0V30" fill="none" class="stroke-white/[0.055]" stroke-width="1" />
                 </pattern>
                 <marker
                   id={`${uid}-arrow`}
                   viewBox="0 0 10 10"
                   refX="9"
                   refY="5"
-                  marker-width="6"
-                  marker-height="6"
+                  markerWidth="6"
+                  markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M0 0L10 5L0 10z" fill="#A5AACB" />
+                  <path d="M0 0L10 5L0 10z" fill="currentColor" class="text-mist" />
                 </marker>
                 <marker
                   id={`${uid}-arrow-grape`}
                   viewBox="0 0 10 10"
                   refX="9"
                   refY="5"
-                  marker-width="6"
-                  marker-height="6"
+                  markerWidth="6"
+                  markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M0 0L10 5L0 10z" fill="#A78BFA" />
+                  <path d="M0 0L10 5L0 10z" fill="currentColor" class="text-grape-light" />
                 </marker>
               </defs>
 
               <rect width="900" height="560" fill={`url(#${uid}-grid)`} opacity="0.55" />
 
               <g>
-                <rect x="40" y="210" width="190" height="120" fill="#0C0F26" stroke="rgba(244,245,255,0.18)" />
-                <text x="62" y="238" fill="#A78BFA" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="40" y="210" width="190" height="120" class="fill-night-850 stroke-white/20" />
+                <text x="62" y="238" fill="currentColor" class="text-grape-light" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   CANAL
                 </text>
-                <text x="62" y="270" fill="#F4F5FF" font-size="24" font-family="'JetBrains Mono', monospace">
+                <text x="62" y="270" fill="currentColor" class="text-paper" font-size="24" font-family="'JetBrains Mono', monospace">
                   WhatsApp
                 </text>
-                <text x="62" y="296" fill="#A5AACB" font-size="14" font-family="'JetBrains Mono', monospace">
+                <text x="62" y="296" fill="currentColor" class="text-mist" font-size="14" font-family="'JetBrains Mono', monospace">
                   cliente / personal
                 </text>
-                <text x="62" y="318" fill="rgba(244,245,255,0.45)" font-size="12" font-family="'JetBrains Mono', monospace">
+                <text x="62" y="318" fill="currentColor" class="text-faint" font-size="12" font-family="'JetBrains Mono', monospace">
                   Cloud API
                 </text>
               </g>
 
               <g>
-                <rect x="330" y="210" width="210" height="120" fill="#0C0F26" stroke="rgba(217,255,87,0.35)" />
-                <text x="352" y="238" fill="#A78BFA" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="330" y="210" width="210" height="120" class="fill-night-850 stroke-grape-light/60" />
+                <text x="352" y="238" fill="currentColor" class="text-grape-light" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   PROCESO
                 </text>
-                <text x="352" y="270" fill="#F4F5FF" font-size="24" font-family="'JetBrains Mono', monospace">
+                <text x="352" y="270" fill="currentColor" class="text-paper" font-size="24" font-family="'JetBrains Mono', monospace">
                   Worker
                 </text>
-                <text x="352" y="296" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
+                <text x="352" y="296" fill="currentColor" class="text-mist" font-size="12" font-family="'JetBrains Mono', monospace">
                   firma · dedupe · estado
                 </text>
-                <text x="352" y="318" fill="rgba(244,245,255,0.45)" font-size="12" font-family="'JetBrains Mono', monospace">
+                <text x="352" y="318" fill="currentColor" class="text-faint" font-size="12" font-family="'JetBrains Mono', monospace">
                   POST /webhook
                 </text>
               </g>
 
               <g>
-                <rect x="640" y="80" width="220" height="100" fill="#0C0F26" stroke="rgba(244,245,255,0.18)" />
-                <text x="662" y="110" fill="#2DD4FF" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="640" y="80" width="236" height="100" class="fill-night-850 stroke-white/20" />
+                <text x="662" y="110" fill="currentColor" class="text-aqua" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   EXTRACCIÓN
                 </text>
-                <text x="662" y="140" fill="#F4F5FF" font-size="23" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="140" fill="currentColor" class="text-paper" font-size="23" font-family="'JetBrains Mono', monospace">
                   IA · Gemini
                 </text>
-                <text x="662" y="164" fill="#A5AACB" font-size="14" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="164" fill="currentColor" class="text-mist" font-size="14" font-family="'JetBrains Mono', monospace">
                   solo devuelve JSON
                 </text>
               </g>
 
               <g>
-                <rect x="640" y="380" width="220" height="100" fill="#0C0F26" stroke="rgba(244,245,255,0.18)" />
-                <text x="662" y="410" fill="#A78BFA" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
+                <rect x="640" y="380" width="236" height="100" class="fill-night-850 stroke-white/20" />
+                <text x="662" y="410" fill="currentColor" class="text-grape-light" font-size="13" letter-spacing="1.8" font-family="'JetBrains Mono', monospace">
                   PERSISTENCIA
                 </text>
-                <text x="662" y="440" fill="#F4F5FF" font-size="23" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="440" fill="currentColor" class="text-paper" font-size="23" font-family="'JetBrains Mono', monospace">
                   D1 · SQLite
                 </text>
-                <text x="662" y="464" fill="#A5AACB" font-size="14" font-family="'JetBrains Mono', monospace">
+                <text x="662" y="464" fill="currentColor" class="text-mist" font-size="14" font-family="'JetBrains Mono', monospace">
                   pedidos / conversaciones
                 </text>
               </g>
 
-              <line x1="230" y1="270" x2="322" y2="270" stroke="#A5AACB" stroke-width="1.2" marker-end={`url(#${uid}-arrow)`} />
-              <text x="248" y="256" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
+              <line class="text-mist" x1="230" y1="270" x2="322" y2="270" stroke="currentColor" stroke-width="1.2" marker-end={`url(#${uid}-arrow)`} />
+              <text x="248" y="256" fill="currentColor" class="text-mist" font-size="13" font-family="'JetBrains Mono', monospace">
                 mensaje
               </text>
 
               <path
                 d="M540 245 C600 245 590 130 632 130"
                 fill="none"
-                stroke="#A5AACB"
+                stroke="currentColor"
                 stroke-width="1.2"
-                class="flow-line"
+                class="flow-line text-mist"
                 marker-start={`url(#${uid}-arrow)`}
                 marker-end={`url(#${uid}-arrow)`}
               />
-              <text x="556" y="196" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
+              <text x="604" y="212" fill="currentColor" class="text-mist" font-size="13" font-family="'JetBrains Mono', monospace">
                 JSON validado
               </text>
 
               <path
                 d="M540 295 C600 295 590 430 632 430"
                 fill="none"
-                stroke="#A5AACB"
+                stroke="currentColor"
                 stroke-width="1.2"
-                class="flow-line"
+                class="flow-line text-mist"
                 marker-start={`url(#${uid}-arrow)`}
                 marker-end={`url(#${uid}-arrow)`}
               />
-              <text x="548" y="378" fill="#A5AACB" font-size="13" font-family="'JetBrains Mono', monospace">
+              <text x="604" y="352" fill="currentColor" class="text-mist" font-size="13" font-family="'JetBrains Mono', monospace">
                 lectura / escritura
               </text>
 
               <path
+                class="text-grape-light"
                 d="M470 330 L470 505 L135 505 L135 338"
                 fill="none"
-                stroke="#A78BFA"
+                stroke="currentColor"
                 stroke-width="1.3"
                 marker-end={`url(#${uid}-arrow-grape)`}
               />
-              <text x="185" y="531" fill="#A78BFA" font-size="14" letter-spacing="1.2" font-family="'JetBrains Mono', monospace">
+              <text x="185" y="531" fill="currentColor" class="text-grape-light" font-size="14" letter-spacing="1.2" font-family="'JetBrains Mono', monospace">
                 CONFIRMACIÓN EXPLÍCITA
               </text>
 
-              <text x="40" y="58" fill="rgba(244,245,255,0.55)" font-size="14" font-family="'JetBrains Mono', monospace">
+              <text x="40" y="58" fill="currentColor" class="text-faint" font-size="14" font-family="'JetBrains Mono', monospace">
                 serverless · sin servidor propio
               </text>
-              <text x="40" y="80" fill="rgba(244,245,255,0.45)" font-size="13" font-family="'JetBrains Mono', monospace">
+              <text x="40" y="80" fill="currentColor" class="text-faint" font-size="13" font-family="'JetBrains Mono', monospace">
                 permisos y validación del lado del código
               </text>
             </svg>

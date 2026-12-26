@@ -223,11 +223,14 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ox = width * 0.5;
-      oy = height * 0.44;
+      // En móvil el texto ocupa todo el ancho: la figura baja y se atenúa
+      // para no cruzar los párrafos.
+      oy = height * (isMobile ? 0.84 : 0.44);
 
       const m = matrixAt(t);
 
       drawGrid(m, t);
+      ctx.globalAlpha = isMobile ? 0.4 : 1;
       drawSphere(m, t);
       drawCube(m, t);
 
@@ -255,10 +258,12 @@
       ];
       for (const tip of tips) arrow(tip.p[0], tip.p[1], tip.color);
 
-      ctx.font = '11px "JetBrains Mono", monospace';
-      for (const tip of tips) {
-        ctx.fillStyle = tip.labelColor;
-        ctx.fillText(tip.label, tip.p[0] + 8, tip.p[1] + 4);
+      if (!isMobile) {
+        ctx.font = '11px "JetBrains Mono", monospace';
+        for (const tip of tips) {
+          ctx.fillStyle = tip.labelColor;
+          ctx.fillText(tip.label, tip.p[0] + 8, tip.p[1] + 4);
+        }
       }
 
       // Origen
@@ -269,6 +274,7 @@
           ? 'rgba(18,21,43,0.75)'
           : 'rgba(244,245,255,0.7)';
       ctx.fill();
+      ctx.globalAlpha = 1;
     }
 
     function isStatic() {
