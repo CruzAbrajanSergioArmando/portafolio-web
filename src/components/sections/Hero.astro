@@ -1,5 +1,6 @@
 ---
 import ArrowIcon from '../ui/ArrowIcon.astro';
+import { site } from '../../config/site';
 ---
 
 <section id="inicio" class="relative overflow-hidden pb-20 pt-36 sm:pt-44 lg:pb-24 lg:pt-48">
@@ -11,8 +12,8 @@ import ArrowIcon from '../ui/ArrowIcon.astro';
         class="flex animate-rise flex-wrap items-center justify-center gap-x-4 gap-y-3"
         style="animation-delay:60ms"
       >
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
-          Portafolio profesional / 2026
+        <span class="font-mono text-[12px] uppercase tracking-[0.16em] text-mist">
+          {site.shortName} · {site.role}
         </span>
       </div>
 
@@ -30,8 +31,9 @@ import ArrowIcon from '../ui/ArrowIcon.astro';
         class="mx-auto mt-7 max-w-2xl animate-rise text-pretty text-base leading-relaxed text-mist sm:text-lg"
         style="animation-delay:260ms"
       >
-        Este portafolio presenta una selección de proyectos de desarrollo de software, casos de
-        estudio y capacidades técnicas, construidos con rigor lógico y atención al detalle.
+        Estudio Matemáticas Aplicadas y Computación en la UNAM y construyo productos web completos:
+        desde la tienda en línea de un taller artesanal hasta un bot de WhatsApp que toma pedidos
+        con IA.
       </p>
 
       <div
@@ -39,7 +41,7 @@ import ArrowIcon from '../ui/ArrowIcon.astro';
         style="animation-delay:360ms"
       >
         <a href="#proyectos" class="btn btn-primary">
-          Consultar proyectos
+          Ver proyectos
           <ArrowIcon />
         </a>
         <a href="#contacto" class="btn btn-ghost">
@@ -53,7 +55,7 @@ import ArrowIcon from '../ui/ArrowIcon.astro';
     <div class="mt-14 flex animate-rise flex-col items-center gap-3" style="animation-delay:520ms">
       <a href="#sobre-mi" class="group flex flex-col items-center gap-3" aria-label="Ir al perfil">
         <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-faint transition-colors group-hover:text-paper">
-          Desplácese para explorar
+          Explorar
         </span>
         <span class="relative block h-10 w-px overflow-hidden bg-white/10">
           <span class="absolute inset-0 animate-scroll-line bg-gradient-to-b from-grape-light to-aqua"></span>

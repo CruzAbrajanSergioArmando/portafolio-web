@@ -32,6 +32,14 @@ export default {
         mint: '#3FE0C5',
         sun: '#FFC857',
       },
+      // Acentos usados como texto: en claro pasan a tonos oscuros (contraste AA).
+      // Fondos, bordes y degradados conservan los colores de marca.
+      textColor: {
+        aqua: 'rgb(var(--c-aqua-ink) / <alpha-value>)',
+        mint: 'rgb(var(--c-mint-ink) / <alpha-value>)',
+        sun: 'rgb(var(--c-sun-ink) / <alpha-value>)',
+        'grape-light': 'rgb(var(--c-grape-ink) / <alpha-value>)',
+      },
       boxShadow: {
         glow: '0 12px 48px -12px rgba(124, 92, 255, 0.55)',
         'glow-aqua': '0 12px 48px -12px rgba(45, 212, 255, 0.45)',
