@@ -4,7 +4,7 @@ import { getProjects } from '../data/projects';
 import { projectPath } from '../i18n';
 
 // Prototipo para comparar con la portada actual: no está enlazado ni en el sitemap.
-const headline = 'Desarrollo productos web completos, de los datos a la interfaz.'.split(' ');
+const headline = 'De la matriz a la interfaz.'.split(' ');
 const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')!;
 ---
 
@@ -47,10 +47,10 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
       <div class="hero">
         <div class="pitch">
           <h1 aria-label={headline.join(' ')}>
-            {headline.map((word, i) => <><span class="word" aria-hidden="true"><span style={`--i:${i}`}>{word}</span></span>{' '}</>)}
+            {headline.map((word, i) => <><span class="word" aria-hidden="true"><span style={`--i:${i}`}>{word}</span></span>{' '}{i === 2 && <br />}</>)}
           </h1>
           <p class="intro">
-            Soy desarrollador fullstack y estudio Matemáticas Aplicadas y Computación en la UNAM.{' '}
+            Desarrollo productos web completos y estudio Matemáticas Aplicadas y Computación en la UNAM.{' '}
             <strong>Busco prácticas o un puesto junior, en CDMX o remoto.</strong>
           </p>
           <div class="actions">
@@ -60,6 +60,7 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
         </div>
 
         <section class="demo" aria-label="Demostración de Pedidos Bot">
+          <div class="grid" id="grid" aria-hidden="true"></div>
           <div class="stage" id="stage">
             <p class="bubble">
               Hola, soy <mark data-to="cliente">Ana</mark>. Quiero <mark data-to="pedido">2 roscas</mark> para el{' '}
@@ -86,6 +87,13 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
             <div class="demo-foot">
               <span>Pedidos Bot, simulación con datos ficticios</span>
               <button type="button" id="replay" hidden>Repetir</button>
+            </div>
+
+            <div class="readout">
+              <span class="matrix" aria-hidden="true">
+                <span>1.00</span><span>0.00</span><span>0.00</span><span>1.00</span>
+              </span>
+              <p>El mensaje se ordena y la matriz que deforma la retícula llega a la identidad.</p>
             </div>
           </div>
         </section>
@@ -146,6 +154,32 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
       const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
       const show = (el: Element) => el.classList.add('on');
 
+      // La retícula se deforma con una matriz 2×2 real (transform: matrix) y el
+      // panel muestra sus valores. Solo hay bucle mientras dura cada transición.
+      const grid = document.getElementById('grid')!;
+      const cells = stage.querySelectorAll('.matrix span');
+      const START = [1.12, 0.38, -0.62, 0.84];
+      const HALF = [1.05, 0.14, -0.24, 0.94];
+      const IDENTITY = [1, 0, 0, 1];
+      let readingUntil = 0;
+
+      function readMatrix() {
+        const m = new DOMMatrix(getComputedStyle(grid).transform);
+        // Por filas: x' = a·x + c·y, y' = b·x + d·y
+        [m.a, m.c, m.b, m.d].forEach((value, i) => {
+          cells[i].textContent = (Math.abs(value) < 0.005 ? 0 : value).toFixed(2);
+        });
+        if (performance.now() < readingUntil) requestAnimationFrame(readMatrix);
+      }
+
+      function setMatrix(m: number[], ms: number) {
+        const idle = performance.now() >= readingUntil;
+        grid.style.transitionDuration = `${ms}ms`;
+        grid.style.transform = `matrix(${m.join(',')},0,0)`;
+        readingUntil = performance.now() + ms + 60;
+        if (idle) requestAnimationFrame(readMatrix);
+      }
+
       // Lleva la palabra marcada en el mensaje hasta su campo del pedido.
       async function fly(mark: HTMLElement) {
         const target = document.getElementById(mark.dataset.to!)!;
@@ -171,11 +205,14 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
         replay.hidden = true;
         stage.querySelectorAll('.on').forEach((el) => el.classList.remove('on'));
         stage.classList.add('is-playing');
+        setMatrix(START, replay.dataset.played ? 700 : 0);
+        replay.dataset.played = 'true';
         await wait(500);
         show(bubbles[0]);
         await wait(1100);
         marks.forEach(show);
         await wait(550);
+        setMatrix(HALF, 1300);
         await Promise.all([...marks].map((mark, i) => wait(i * 260).then(() => fly(mark))));
         show(waiting);
         await wait(450);
@@ -185,13 +222,15 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
         await wait(700);
         waiting.classList.remove('on');
         show(done);
-        await wait(500);
+        setMatrix(IDENTITY, 1100);
+        await wait(1200);
         stage.classList.remove('is-playing');
         replay.hidden = false;
       }
 
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         stage.classList.add('is-playing');
+        setMatrix(START, 0);
         const observer = new IntersectionObserver(
           ([entry]) => {
             if (!entry.isIntersecting) return;
@@ -202,6 +241,21 @@ const gabi = getProjects('es').find((project) => project.slug === 'gabigurumis')
         );
         observer.observe(stage);
         replay.addEventListener('click', play);
+
+        // Con ratón, mover el puntero por el panel deforma la retícula.
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          const panel = grid.parentElement!;
+          panel.addEventListener('pointermove', (event) => {
+            if (stage.classList.contains('is-playing')) return;
+            const box = panel.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width - 0.5;
+            const y = (event.clientY - box.top) / box.height - 0.5;
+            setMatrix([1 + x * 0.25, y * 0.5, x * 0.7, 1 - y * 0.25], 350);
+          });
+          panel.addEventListener('pointerleave', () => {
+            if (!stage.classList.contains('is-playing')) setMatrix(IDENTITY, 900);
+          });
+        }
       }
     </script>
   </body>
