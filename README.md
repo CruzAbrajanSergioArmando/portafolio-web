@@ -25,9 +25,9 @@ Portafolio profesional de **Sergio Armando Cruz Abraján**, estudiante de la Lic
 
 | Área | Herramientas |
 | --- | --- |
-| Framework | Astro 4 |
+| Framework | Astro 7 |
 | UI interactiva | Componentes Astro + scripts vanilla (sin React) |
-| Estilos | Tailwind CSS 3 |
+| Estilos | Tailwind CSS 3 (vía PostCSS) |
 | Animación | CSS + IntersectionObserver + Canvas API |
 | Visuales | Canvas API (álgebra lineal), SVG (curvas y diagramas) |
 | Tipografía | Inter, JetBrains Mono, Instrument Serif (acento) |
