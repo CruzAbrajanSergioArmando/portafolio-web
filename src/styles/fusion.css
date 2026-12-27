@@ -111,6 +111,53 @@
   filter: brightness(1.12);
 }
 
+/* Titular más largo que el del rediseño */
+.fusion .pitch h1 {
+  font-size: clamp(2.9rem, 6.3vw, 6.75rem);
+}
+
+/* Método: tres habilidades matemáticas con su prueba */
+.method {
+  padding: var(--space) var(--gutter) 0;
+}
+.method ul {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.method li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.method h3 {
+  width: fit-content;
+  padding: 0 0.1em 0.15em 0;
+  font: italic 400 clamp(2.5rem, 3.8vw, 3.75rem) / 1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.01em;
+  background: var(--sweep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.method p {
+  max-width: 24em;
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.method .proof {
+  max-width: 28em;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.proof a {
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+.proof a:hover {
+  color: var(--link);
+}
+
 /* Proyectos: más peso y una llamada clara en cada uno */
 .open {
   display: inline-block;
@@ -202,6 +249,10 @@
   transform-origin: var(--x) var(--y); /* stream.ts lee aquí el centro */
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+.fusion .contact h2 {
+  line-height: 1.12;
 }
 
 /* Panel de contacto */
@@ -362,6 +413,9 @@ button.cell {
   }
 }
 @media (min-width: 1000px) {
+  .method ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .tools dl {
     grid-template-columns: repeat(4, 1fr);
   }

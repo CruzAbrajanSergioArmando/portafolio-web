@@ -14,6 +14,49 @@ import { projectPath, useText } from '../../i18n';
 const { fusion = false } = Astro.props as { fusion?: boolean };
 const t = useText('es');
 const projects = getProjects('es');
+// Textos de la fusión: el foco son las matemáticas; los proyectos ya muestran el código.
+const copy = fusion
+  ? {
+      hero: 'Todo problema | tiene **estructura.** | Yo la *encuentro.*',
+      work: 'De la **matriz** | a la *interfaz.*',
+      workLead: 'Aquí las matemáticas salen del pizarrón y se convierten en productos.',
+      about:
+        'Las matemáticas me enseñaron a **descomponer** lo complejo, encontrar *lo* *que* *no* *cambia* y no dar nada por cierto **hasta** **comprobarlo.**',
+      aboutText: 'El fondo de esta página es un ejemplo: una sola matriz, aplicada una y otra vez.',
+      contact: '¿Un problema **difícil?** | *Hablemos.*',
+      contactLead: 'Disponible para prácticas, puesto junior o freelance. Medio tiempo o tiempo completo, en CDMX o remoto.',
+    }
+  : {
+      hero: 'De la **matriz** | a la *interfaz.*',
+      work: 'Proyectos que **resuelven** problemas *reales.*',
+      workLead: 'Cada uno explica el problema, la solución y las decisiones.',
+      about:
+        'De la carrera traigo una forma de trabajar: **descomponer** el problema, buscar *lo* *que* *no* *cambia* y comprobar los **casos** **límite** antes de escribir código.',
+      aboutText: t.about.paragraphs[1],
+      contact: '¿Buscas a **alguien** | para tu *equipo?*',
+      contactLead: 'Prácticas, puesto junior o freelance, de medio tiempo o tiempo completo.',
+    };
+// Cada habilidad se apoya en algo comprobable de un proyecto
+const method = [
+  {
+    verb: 'Modelar',
+    text: 'Convierto una situación real en variables, reglas y relaciones que sí se pueden resolver.',
+    slug: 'pedidos-bot',
+    proof: 'mensajes sueltos convertidos en pedidos con estructura.',
+  },
+  {
+    verb: 'Simplificar',
+    text: 'Quito todo lo que sobra hasta que la solución parece obvia.',
+    slug: 'gabigurumis',
+    proof: 'una tienda completa sin servidor ni pasarela de pago.',
+  },
+  {
+    verb: 'Comprobar',
+    text: 'Busco el caso que rompe la idea antes de que lo encuentre alguien más.',
+    slug: 'snake-pro',
+    proof: 'tiempo en pasos fijos, para que se mueva igual en cualquier equipo.',
+  },
+];
 const socials = [
   { name: 'GitHub', href: site.github, handle: site.github.replace('https://', '') },
   { name: 'LinkedIn', href: site.linkedin, handle: 'in/sergio-armando-cruz-abraján' },
@@ -70,9 +113,17 @@ const socials = [
     <main id="contenido">
       <section class="hero" id="inicio">
         <div class="pitch">
-          <h1 class="words"><Words text="De la **matriz** | a la *interfaz.*" /></h1>
+          <h1 class="words"><Words text={copy.hero} /></h1>
           <p class="intro">
-            Desarrollo productos web completos y estudio <em>Matemáticas Aplicadas y Computación</em> en la UNAM.{' '}
+            {fusion ? (
+              <>
+                Soy Sergio Cruz y estudio <em>Matemáticas Aplicadas y Computación</em> en la UNAM. Modelo el problema, busco la solución más simple y compruebo que funcione.{' '}
+              </>
+            ) : (
+              <>
+                Desarrollo productos web completos y estudio <em>Matemáticas Aplicadas y Computación</em> en la UNAM.{' '}
+              </>
+            )}
             <strong>Busco prácticas o un puesto junior</strong>, en CDMX o remoto.
           </p>
           <div class="actions">
@@ -83,11 +134,28 @@ const socials = [
         {!fusion && <canvas data-algebra="orbita" aria-hidden="true"></canvas>}
       </section>
 
+      {fusion && (
+        <section class="method" id="metodo">
+          <h2 class="words"><Words text="Las matemáticas | son mi *ventaja.*" /></h2>
+          <ul>
+            {method.map(({ verb, text, slug, proof }) => (
+              <li>
+                <h3>{verb}</h3>
+                <p>{text}</p>
+                <p class="proof">
+                  <a href={projectPath('es', slug)}>{projects.find((project) => project.slug === slug)?.title}</a>: {proof}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section class="work" id="proyectos">
         <div class="work-head">
           <div>
-            <h2 class="words"><Words text="Proyectos que **resuelven** problemas *reales.*" /></h2>
-            <p class="lead">Cada uno explica el problema, la solución y las decisiones.</p>
+            <h2 class="words"><Words text={copy.work} /></h2>
+            <p class="lead">{copy.workLead}</p>
           </div>
           <canvas data-algebra="estructura" data-scroll aria-hidden="true"></canvas>
         </div>
@@ -143,8 +211,8 @@ const socials = [
       <section class="about" id="sobre-mi">
         {!fusion && <canvas data-algebra="flujo" aria-hidden="true"></canvas>}
         <div class="about-text">
-          <h2 class="lit"><Words text="De la carrera traigo una forma de trabajar: **descomponer** el problema, buscar *lo* *que* *no* *cambia* y comprobar los **casos** **límite** antes de escribir código." /></h2>
-          <p>{t.about.paragraphs[1]}</p>
+          <h2 class="lit"><Words text={copy.about} /></h2>
+          <p>{copy.aboutText}</p>
         </div>
         <div class="card">
           <img src={fusion ? '/profile-700.webp' : '/profile-420.webp'} alt={t.about.portrait} loading="lazy" decoding="async" />
@@ -175,8 +243,8 @@ const socials = [
       <section class="contact" id="contacto">
         {fusion ? <canvas class="stream" aria-hidden="true"></canvas> : <canvas data-algebra="orbita" aria-hidden="true"></canvas>}
         <div>
-          <h2 class="words"><Words text="¿Buscas a **alguien** | para tu *equipo?*" /></h2>
-          <p class="lead">Prácticas, puesto junior o freelance, de medio tiempo o tiempo completo.</p>
+          <h2 class="words"><Words text={copy.contact} /></h2>
+          <p class="lead">{copy.contactLead}</p>
           {fusion ? (
             <div class="panel">
               <div class="panel-head">
