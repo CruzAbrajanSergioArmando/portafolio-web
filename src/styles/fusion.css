@@ -24,8 +24,11 @@
   --glass-edge: rgb(18 21 43 / 0.1);
   --line-ink: 18 21 43;
   --line-accent: 91 61 240;
-  --orbit-out: 109 74 245;
-  --orbit-in: 0 112 165;
+  --vortex-in: 20 88 190;
+  --vortex-out: 112 92 226;
+  --sky: #8ecbee, #a5b6f4 14%, #bdbff1 38%, #cdd0ee 70%, #d9ddef;
+  --hero-text: #2c3254;
+  --hero-sweep: linear-gradient(92deg, #5426d6, #2f3bc9 45%, #045a83);
   --sweep: linear-gradient(92deg, #6431e6, #3f49dd 45%, #066a96);
   /* Texto blanco ≥ 4.5:1 en todo el degradado */
   --brand: linear-gradient(135deg, #6d4af5, #2f6fe0 60%, #0a7aa8);
@@ -40,13 +43,12 @@
   --glass-edge: rgb(255 255 255 / 0.12);
   --line-ink: 214 220 255;
   --line-accent: 150 122 255;
-  --orbit-out: 124 92 255;
-  --orbit-in: 45 212 255;
+  --vortex-in: 205 246 255;
+  --vortex-out: 122 108 255;
+  --sky: #2596cf, #2358c9 13%, #30289a 36%, #191356 66%, #0b0b28;
+  --hero-text: #d6d9f0;
+  --hero-sweep: linear-gradient(92deg, #cbbcff, #a9b4ff 40%, #7fe6ff);
   --sweep: linear-gradient(92deg, #a78bfa, #8b74ff 36%, #2dd4ff);
-}
-.fusion .hero canvas {
-  --line-accent: var(--orbit-out);
-  --line-ink: var(--orbit-in);
 }
 
 /* Barra */
@@ -141,32 +143,65 @@
   font-weight: 600;
 }
 
-/* Contacto: la espiral llena el apartado, nítida al centro y difusa hacia fuera */
+/* Fondo del sitio: espiral fija, nítida al centro y difusa hacia fuera */
+.sky {
+  --x: 50%;
+  --y: 82%;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  overflow: clip;
+  background: radial-gradient(circle at var(--x) var(--y), var(--sky));
+}
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: calc(var(--veil, 1) * 0.76);
+}
+.vortex {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+.vortex canvas {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.fusion .hero {
+  min-height: 100svh;
+}
+.fusion .hero .intro {
+  color: var(--hero-text);
+}
+.fusion .hero h1 em {
+  background-image: var(--hero-sweep);
+}
+
+/* Contacto: el flujo corre hacia el centro */
 .fusion .contact {
   --x: 50%;
   --y: 13rem;
   padding-top: 25rem;
   background: radial-gradient(circle at var(--x) var(--y), #35b4e6, #2f6fe0 13%, #4a3bcb 36%, #321f9b 68%, #221469);
 }
-/* Punto sin tamaño en el foco del degradado; los lienzos se centran en él */
-.fusion .contact .vortex {
+.fusion .contact .stream {
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-}
-.fusion .contact .vortex canvas {
-  position: absolute;
-  inset: 0 auto auto 0;
-  max-width: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  transform: translate(-50%, -50%);
+  transform-origin: var(--x) var(--y); /* stream.ts lee aquí el centro */
   -webkit-mask-image: none;
   mask-image: none;
-}
-@keyframes turn {
-  to {
-    transform: rotate(1turn);
-  }
 }
 
 /* Panel de contacto */
@@ -335,6 +370,10 @@ button.cell {
   }
   .fusion .covers > div {
     top: calc(50vh - 17vw + 1.5rem);
+  }
+  .sky {
+    --x: 72%;
+    --y: 44%;
   }
   .fusion .contact {
     --x: 72%;
