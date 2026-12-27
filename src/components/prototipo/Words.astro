@@ -1,0 +1,12 @@
+---
+// Texto expresivo: *cursiva*, **negrita** (marcar cada palabra) y | para salto de línea.
+// Cada palabra va en su propio span para poder animarla.
+const { text } = Astro.props as { text: string };
+const words = text.split(' ').map((word) =>
+  word === '|'
+    ? '<br>'
+    : word.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'),
+);
+---
+
+{words.map((html, i) => (html === '<br>' ? <br /> : <><span class="w" style={`--i:${i}`}><span set:html={html} /></span>{' '}</>))}

@@ -1,0 +1,41 @@
+---
+// Portada estándar de un proyecto: su captura si la tiene; si no, una figura
+// (la misma matriz aplicada k veces) cuyos parámetros salen del slug.
+import type { Project } from '../../data/projects';
+
+const { project } = Astro.props as { project: Project };
+const { media, slug } = project;
+
+let hash = 2166136261;
+for (const char of slug) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
+const pick = (shift: number) => ((hash >>> shift) & 255) / 255;
+
+// La forma rota con la posición para que dos proyectos seguidos no se parezcan
+const SIDES = [3, 0, 5, 4]; // 0 = elipse
+const sides = SIDES[Number(project.index) % SIDES.length];
+const turn = 3.2 + pick(8) * 3.6;
+const shrink = 0.93 + pick(16) * 0.02;
+const ratio = sides ? 1 : 0.5 + pick(4) * 0.2;
+const points = Array.from({ length: sides }, (_, i) => {
+  const angle = (i / sides) * Math.PI * 2 - Math.PI / 2;
+  return `${(Math.cos(angle) * 330).toFixed(1)},${(Math.sin(angle) * 330).toFixed(1)}`;
+}).join(' ');
+const steps = Array.from({ length: 46 }, (_, k) => {
+  const angle = ((k * turn + pick(12) * 90) * Math.PI) / 180;
+  const size = shrink ** k;
+  const [cos, sin] = [Math.cos(angle) * size, Math.sin(angle) * size].map((n) => +n.toFixed(4));
+  return `matrix(${cos} ${sin} ${-sin} ${cos} 0 0)`;
+});
+---
+
+{
+  media.kind === 'image' ? (
+    <img src={media.src} srcset={media.srcSet} sizes="(min-width: 1000px) 45vw, 1px" width={media.width} height={media.height} alt={media.alt} loading="lazy" decoding="async" />
+  ) : (
+    <svg viewBox="-450 -300 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {steps.map((transform) =>
+        sides ? <polygon points={points} transform={transform} /> : <ellipse rx="400" ry={(400 * ratio).toFixed(0)} transform={transform} />,
+      )}
+    </svg>
+  )
+}
