@@ -1,0 +1,176 @@
+/* Fusión: estructura del rediseño + atmósfera del diseño original
+   (azul noche, violeta → cian, cursiva serif, vidrio). Solo ajusta rediseno.css. */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url(/fonts/InstrumentSerif-400-italic-latin.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.fusion {
+  --bg: #f2f3fa;
+  --ink: #12152b;
+  --muted: #4a5170;
+  --rule: #d3d7ea;
+  --link: #5b3df0;
+  --glass: rgb(255 255 255 / 0.45);
+  --glass-edge: rgb(18 21 43 / 0.1);
+  --line-ink: 18 21 43;
+  --line-accent: 91 61 240;
+  --orbit-out: 109 74 245;
+  --orbit-in: 0 132 190;
+  --sweep: linear-gradient(92deg, #6d3df0, #4a55ee 45%, #0878a8);
+  /* Texto blanco ≥ 4.5:1 en todo el degradado */
+  --brand: linear-gradient(135deg, #6d4af5, #2f6fe0 60%, #0a7aa8);
+}
+.fusion[data-theme='dark'] {
+  --bg: #070818;
+  --ink: #f4f5ff;
+  --muted: #a9afcd;
+  --rule: #23274a;
+  --link: #a78bfa;
+  --glass: rgb(20 23 52 / 0.45);
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --line-ink: 214 220 255;
+  --line-accent: 150 122 255;
+  --orbit-out: 124 92 255;
+  --orbit-in: 45 212 255;
+  --sweep: linear-gradient(92deg, #a78bfa, #8b74ff 36%, #2dd4ff);
+}
+.fusion .hero canvas {
+  --line-accent: var(--orbit-out);
+  --line-ink: var(--orbit-in);
+}
+
+/* Barra */
+.fusion .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+}
+.fusion .bar {
+  padding-left: 0.55rem;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-right: 0.4rem;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  font: italic 400 1.4rem/1 'Instrument Serif', Georgia, serif;
+}
+
+/* Cursiva serif con degradado */
+.fusion h1 em,
+.fusion h2 em {
+  padding: 0 0.1em 0.12em 0;
+  margin: 0 -0.08em -0.12em 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.1em;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  background: var(--sweep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fusion .contact h2 em {
+  background: none;
+  color: #fff;
+}
+.fusion .intro strong {
+  background-image: var(--sweep);
+}
+.fusion .button,
+.fusion .contact,
+.fusion .covers > div,
+.fusion .cover {
+  background: var(--brand);
+}
+.fusion .button {
+  transition: filter 0.2s, transform 0.2s var(--ease);
+}
+.fusion .button:hover {
+  filter: brightness(1.12);
+}
+
+.used {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.used a {
+  text-underline-offset: 0.25em;
+}
+.used a:hover {
+  color: var(--link);
+}
+
+/* Retrato grande sobre luz violeta */
+.fusion .card {
+  padding: 0;
+  overflow: clip;
+}
+.fusion .card img {
+  width: 100%;
+  height: 18rem;
+  padding-top: 1.25rem;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: 50% 100%;
+  background: radial-gradient(60% 75% at 50% 60%, rgb(124 92 255 / 0.5), transparent);
+}
+.fusion .card dl {
+  margin: 0;
+  padding: 0.75rem 1.5rem 1rem;
+  border-top: 1px solid var(--glass-edge);
+}
+
+@media (max-width: 768px) {
+  .fusion {
+    --glass: rgb(255 255 255 / 0.8);
+  }
+  .fusion[data-theme='dark'] {
+    --glass: rgb(20 23 52 / 0.8);
+  }
+}
+@media (max-width: 430px) {
+  .fusion .bar nav {
+    gap: 0.75rem;
+  }
+  .fusion .logo {
+    margin-right: 0;
+  }
+  .fusion .brand {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 600px) {
+  .fusion .bar .cta {
+    order: 1;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+  }
+}
+@media (min-width: 1000px) {
+  .fusion .item.on h3 {
+    color: var(--link);
+  }
+  .fusion .item.on h3 span {
+    padding-right: 0.08em;
+    background: var(--sweep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
