@@ -3,6 +3,7 @@ import '../../styles/rediseno.css';
 import '../../styles/fusion.css';
 import Words from './Words.astro';
 import ProjectCover from './ProjectCover.astro';
+import Arrow from '../ui/ArrowUpRightIcon.astro';
 import { site } from '../../config/site';
 import { getProjects } from '../../data/projects';
 import { stack } from '../../data/stack';
@@ -13,6 +14,10 @@ import { projectPath, useText } from '../../i18n';
 const { fusion = false } = Astro.props as { fusion?: boolean };
 const t = useText('es');
 const projects = getProjects('es');
+const socials = [
+  { name: 'GitHub', href: site.github, handle: site.github.replace('https://', '') },
+  { name: 'LinkedIn', href: site.linkedin, handle: 'in/sergio-armando-cruz-abraján' },
+];
 ---
 
 <!doctype html>
@@ -163,27 +168,47 @@ const projects = getProjects('es');
       )}
 
       <section class="contact" id="contacto">
-        <canvas data-algebra="orbita" data-calm={fusion ? '' : undefined} aria-hidden="true"></canvas>
+        {fusion ? <div class="vortex" aria-hidden="true"><canvas></canvas><canvas></canvas></div> : <canvas data-algebra="orbita" aria-hidden="true"></canvas>}
         <div>
           <h2 class="words"><Words text="¿Buscas a **alguien** | para tu *equipo?*" /></h2>
           <p class="lead">Prácticas, puesto junior o freelance, de medio tiempo o tiempo completo.</p>
-          <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
-          {fusion && (
-            <p class="reach">
-              <a href={`mailto:${site.email}`}>Escríbeme</a>
-              <button type="button" data-copy={site.email} data-done="Correo copiado" data-fail="No se pudo copiar">Copiar correo</button>
-            </p>
+          {fusion ? (
+            <div class="panel">
+              <div class="panel-head">
+                <h3>{t.contact.card}</h3>
+                <p>{t.contact.note}</p>
+              </div>
+              <a class="cell mail-cell" href={`mailto:${site.email}`} aria-label={t.contact.emailLabel}>
+                <span class="mono">{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</span>
+                <Arrow />
+              </a>
+              <button class="cell" type="button" data-copy={site.email} data-done={t.contact.copied} data-fail={t.contact.copyError}>{t.contact.copy}</button>
+              {socials.map(({ name, href, handle }) => (
+                <a class="cell social-cell" href={href} target="_blank" rel="noopener noreferrer">
+                  <span>
+                    <strong>{name}</strong>
+                    <span class="mono">{handle.split('/')[0]}/<wbr />{handle.split('/')[1]}</span>
+                  </span>
+                  <Arrow />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <>
+              <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+              <p class="social">
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </>
           )}
-          <p class="social">
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
         </div>
       </section>
     </main>
 
     <script>
       import { mountAlgebra, type Scene } from '../../scripts/algebra';
+      import { mountVortex } from '../../scripts/vortex';
 
       const root = document.documentElement;
       const motion = root.classList.contains('motion');
@@ -195,11 +220,11 @@ const projects = getProjects('es');
           const box = canvas.getBoundingClientRect();
           return clamp((innerHeight - box.top) / (innerHeight * 0.5 + box.height * 0.5));
         };
-        mountAlgebra(canvas, canvas.dataset.algebra as Scene, {
-          progress: 'scroll' in canvas.dataset ? byScroll : undefined,
-          calm: 'calm' in canvas.dataset,
-        });
+        mountAlgebra(canvas, canvas.dataset.algebra as Scene, 'scroll' in canvas.dataset ? byScroll : undefined);
       });
+
+      const vortex = document.querySelector<HTMLElement>('.vortex');
+      if (vortex) mountVortex(vortex);
 
       // Titulares: entran al aparecer
       const seen = new IntersectionObserver(

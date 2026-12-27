@@ -10,7 +10,6 @@ type Frame = {
   ink: string; // "r g b"
   accent: string;
   progress?: number; // 0…1; si falta, la escena sigue su propio ciclo
-  calm?: boolean; // giro constante, sin puntero, y bordes que se funden con el fondo
 };
 
 const TAU = Math.PI * 2;
@@ -79,21 +78,20 @@ function flujo({ ctx, t, scale, px, py, ink, accent }: Frame) {
 }
 
 /* 2 · Órbita: una sola matriz A (giro + contracción) aplicada k veces a una elipse. */
-function orbita({ ctx, t, scale, px, py, ink, accent, calm }: Frame) {
-  const COUNT = calm ? 150 : 84; // en calma llega hasta el centro, sin dejar hueco
-  const turn = calm ? 0.045 : 0.034 + 0.022 * Math.sin(t * 0.21) + px * 0.018;
+function orbita({ ctx, t, scale, px, py, ink, accent }: Frame) {
+  const COUNT = 84;
+  const turn = 0.034 + 0.022 * Math.sin(t * 0.21) + px * 0.018;
   const shrink = 0.9705;
-  const ratio = calm ? 0.62 : 0.5 + 0.16 * Math.sin(t * 0.17 + 1) + py * 0.12;
+  const ratio = 0.5 + 0.16 * Math.sin(t * 0.17 + 1) + py * 0.12;
   const [i1, i2, i3] = ink.split(' ').map(Number);
   const [a1, a2, a3] = accent.split(' ').map(Number);
   ctx.lineWidth = 1.15;
   for (let k = COUNT - 1; k >= 0; k--) {
     const size = 1.12 * shrink ** k;
     const mixK = smooth(k / 46);
-    const pulse = calm ? 0.45 : 0.5 + 0.5 * Math.cos(k * 0.16 - t * 0.9);
-    const fade = calm ? smooth(k / 40) * (1 - 0.75 * smooth((k - 70) / 60)) : 1;
+    const pulse = 0.5 + 0.5 * Math.cos(k * 0.16 - t * 0.9);
     const rgb = [mix(a1, i1, mixK), mix(a2, i2, mixK), mix(a3, i3, mixK)].map(Math.round).join(' ');
-    ctx.strokeStyle = `rgb(${rgb} / ${(0.28 + 0.62 * pulse) * fade})`;
+    ctx.strokeStyle = `rgb(${rgb} / ${0.28 + 0.62 * pulse})`;
     ctx.beginPath();
     ctx.ellipse(0, 0, size * scale, size * ratio * scale, t * 0.05 + k * turn * 1.6, 0, TAU);
     ctx.stroke();
@@ -198,9 +196,7 @@ const SCENES = { flujo, orbita, estructura };
 // Instante representativo para móvil y movimiento reducido (sin bucle)
 const STILL = { flujo: 1.5, orbita: 9, estructura: 7 };
 
-type Options = { progress?: () => number; calm?: boolean };
-
-export function mountAlgebra(canvas: HTMLCanvasElement, initial: Scene, { progress, calm }: Options = {}) {
+export function mountAlgebra(canvas: HTMLCanvasElement, initial: Scene, progress?: () => number) {
   const ctx = canvas.getContext('2d')!;
   const still = matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px)');
   let scene = initial;
@@ -227,7 +223,6 @@ export function mountAlgebra(canvas: HTMLCanvasElement, initial: Scene, { progre
       py,
       ink: color('--line-ink'),
       accent: color('--line-accent'),
-      calm,
       progress: still.matches ? undefined : progress?.(),
     });
   }
