@@ -45,7 +45,7 @@ const projects = getProjects('es');
       <a class="brand" href="#inicio">{fusion && <span class="logo" aria-hidden="true">∫</span>}Sergio <em>Cruz</em></a>
       <nav aria-label={t.nav.main}>
         <a href="#proyectos">Proyectos</a>
-        <a class="wide" href="#stack">Habilidades</a>
+        {!fusion && <a class="wide" href="#stack">Habilidades</a>}
         <a class="wide" href="#sobre-mi">Perfil</a>
         <a class:list={[fusion && 'cta']} href="#contacto">Contacto</a>
         <button class="theme" type="button" aria-label={t.nav.theme}>
@@ -94,6 +94,7 @@ const projects = getProjects('es');
                     <span>{project.role}</span>
                     <span>{project.year}</span>
                   </span>
+                  {fusion && <span class="open">{t.projects.open} <span aria-hidden="true">→</span></span>}
                 </a>
               </li>
             ))}
@@ -110,31 +111,24 @@ const projects = getProjects('es');
         </div>
       </section>
 
-      <section class="skills" id="stack">
-        <h2 class="words"><Words text="Herramientas para *pensar* | y **construir.**" /></h2>
-        <dl>
-          {stack.map((group, i) => (
-            <div>
-              <dt>{t.stack.groups[i]}</dt>
-              <dd>
-                {group.items.map((item, j) => (
-                  <><span class="tool">{item === 'aiApis' ? t.stack.aiApis : item}</span>{j < group.items.length - 1 ? ', ' : ''}</>
-                ))}
-                {fusion && (
-                  <span class="used">
-                    {t.stack.usedIn}{' '}
-                    {group.projects.map((slug, j) => (
-                      <><a href={projectPath('es', slug)}>{projects.find((project) => project.slug === slug)?.title}</a>{j < group.projects.length - 1 ? ', ' : ''}</>
-                    ))}
-                    {group.thisSite && `, ${t.stack.thisSite.toLowerCase()}`}
-                  </span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p class="rule">Cuando integro IA sigo una regla: <em>la IA propone</em>, <strong>el código valida</strong>.</p>
-      </section>
+      {!fusion && (
+        <section class="skills" id="stack">
+          <h2 class="words"><Words text="Herramientas para *pensar* | y **construir.**" /></h2>
+          <dl>
+            {stack.map((group, i) => (
+              <div>
+                <dt>{t.stack.groups[i]}</dt>
+                <dd>
+                  {group.items.map((item, j) => (
+                    <><span class="tool">{item === 'aiApis' ? t.stack.aiApis : item}</span>{j < group.items.length - 1 ? ', ' : ''}</>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p class="rule">Cuando integro IA sigo una regla: <em>la IA propone</em>, <strong>el código valida</strong>.</p>
+        </section>
+      )}
 
       <section class="about" id="sobre-mi">
         <canvas data-algebra="flujo" aria-hidden="true"></canvas>
@@ -155,12 +149,31 @@ const projects = getProjects('es');
         </div>
       </section>
 
+      {fusion && (
+        <section class="tools" aria-label="Herramientas">
+          <dl>
+            {stack.map((group, i) => (
+              <div>
+                <dt>{t.stack.groups[i]}</dt>
+                <dd>{group.items.map((item) => (item === 'aiApis' ? t.stack.aiApis : item)).join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       <section class="contact" id="contacto">
-        <canvas data-algebra="orbita" aria-hidden="true"></canvas>
+        <canvas data-algebra="orbita" data-calm={fusion ? '' : undefined} aria-hidden="true"></canvas>
         <div>
           <h2 class="words"><Words text="¿Buscas a **alguien** | para tu *equipo?*" /></h2>
           <p class="lead">Prácticas, puesto junior o freelance, de medio tiempo o tiempo completo.</p>
           <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+          {fusion && (
+            <p class="reach">
+              <a href={`mailto:${site.email}`}>Escríbeme</a>
+              <button type="button" data-copy={site.email} data-done="Correo copiado" data-fail="No se pudo copiar">Copiar correo</button>
+            </p>
+          )}
           <p class="social">
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -182,7 +195,10 @@ const projects = getProjects('es');
           const box = canvas.getBoundingClientRect();
           return clamp((innerHeight - box.top) / (innerHeight * 0.5 + box.height * 0.5));
         };
-        mountAlgebra(canvas, canvas.dataset.algebra as Scene, 'scroll' in canvas.dataset ? byScroll : undefined);
+        mountAlgebra(canvas, canvas.dataset.algebra as Scene, {
+          progress: 'scroll' in canvas.dataset ? byScroll : undefined,
+          calm: 'calm' in canvas.dataset,
+        });
       });
 
       // Titulares: entran al aparecer
@@ -234,6 +250,21 @@ const projects = getProjects('es');
         item.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && activate(item.dataset.project!));
         item.addEventListener('focusin', () => activate(item.dataset.project!));
       });
+
+      const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+      if (copy) {
+        const label = copy.textContent;
+        copy.setAttribute('aria-live', 'polite');
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(copy.dataset.copy!);
+            copy.textContent = copy.dataset.done!;
+          } catch {
+            copy.textContent = copy.dataset.fail!;
+          }
+          setTimeout(() => (copy.textContent = label), 2000);
+        });
+      }
 
       document.querySelector('.theme')!.addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';

@@ -64,6 +64,10 @@
   font: italic 400 1.4rem/1 'Instrument Serif', Georgia, serif;
 }
 
+.fusion:not([data-theme='dark']) .bar {
+  background: rgb(255 255 255 / 0.68);
+}
+
 /* Cursiva serif con degradado */
 .fusion h1 em,
 .fusion h2 em {
@@ -99,19 +103,74 @@
   filter: brightness(1.12);
 }
 
-.used {
-  display: block;
-  margin-top: 0.4rem;
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
+/* Proyectos: más peso y una llamada clara en cada uno */
+.open {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-weight: 600;
+  color: var(--link);
+}
+.open span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+.item a:hover .open span {
+  transform: translateX(0.35rem);
+}
+
+/* Herramientas: referencia discreta, sin titular */
+.tools {
+  padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--muted);
 }
-.used a {
-  text-underline-offset: 0.25em;
+.tools dl {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
 }
-.used a:hover {
-  color: var(--link);
+.tools dt {
+  font-weight: 600;
+}
+
+/* Contacto: la espiral nace del propio degradado */
+.fusion .contact {
+  --spot: 50% 12rem;
+  --line-ink: 190 240 255;
+  --line-accent: 150 140 255;
+  background: radial-gradient(circle at var(--spot), #1f86c4, #2f6fe0 24%, #5a55ee 55%, #6d4af5 85%);
+}
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.reach > * {
+  padding: 0.95rem 1.6rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff;
+  color: #3a2bb0;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background-color 0.2s;
+}
+.reach > :active {
+  transform: scale(0.98);
+}
+.reach button {
+  min-width: 11rem;
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.reach button:hover {
+  background: rgb(255 255 255 / 0.2);
 }
 
 /* Retrato grande sobre luz violeta */
@@ -154,6 +213,9 @@
   }
 }
 @media (min-width: 600px) {
+  .tools dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .fusion .bar .cta {
     order: 1;
     padding: 0.55rem 1.15rem;
@@ -163,11 +225,35 @@
   }
 }
 @media (min-width: 1000px) {
+  .tools dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .fusion .index {
+    grid-template-columns: 9fr 11fr;
+  }
+  .fusion .covers > div {
+    top: calc(50vh - 17vw + 1.5rem);
+  }
+  .fusion .contact {
+    --spot: 74% 50%;
+    min-height: 100svh;
+  }
+  .fusion .contact canvas {
+    inset: 50% auto auto 74%;
+    width: 78vw;
+    height: 78vw;
+    transform: translate(-50%, -50%);
+    /* Se disuelve antes de llegar al texto */
+    -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 50%);
+    mask-image: radial-gradient(circle, #000 25%, transparent 50%);
+  }
   .fusion .item.on h3 {
     color: var(--link);
   }
   .fusion .item.on h3 span {
-    padding-right: 0.08em;
+    /* Espacio para que el degradado cubra descendentes y cursiva */
+    padding: 0 0.08em 0.2em 0;
+    margin-bottom: -0.2em;
     background: var(--sweep);
     -webkit-background-clip: text;
     background-clip: text;
