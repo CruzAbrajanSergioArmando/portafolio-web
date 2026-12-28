@@ -1,8 +1,6 @@
 ---
-import '../styles/globals.css';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
-import BackgroundField from '../components/visuals/BackgroundField.astro';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
 import AnalyticsComponent from '@vercel/analytics/astro';
 
 // @vercel/analytics expone su componente Astro mediante un wrapper .ts que
@@ -11,7 +9,7 @@ import AnalyticsComponent from '@vercel/analytics/astro';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const Analytics = AnalyticsComponent as any;
 import { site } from '../config/site';
-import { useText, type Lang } from '../i18n';
+import { homePath, otherLang, useText, type Lang } from '../i18n';
 
 interface Props {
   lang?: Lang;
@@ -29,6 +27,8 @@ const description = descriptionProp ?? text.meta.description;
 const absolute = (path: string) => new URL(path, site.url).href;
 const pageUrl = absolute(paths?.[lang] ?? '/');
 
+const ogImage = absolute(text.meta.ogImage);
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -42,35 +42,32 @@ const schema = {
     name: 'Facultad de Estudios Superiores Acatlán, Universidad Nacional Autónoma de México',
   },
   sameAs: [site.github, site.linkedin],
-  knowsAbout: [
-    'Matemáticas aplicadas',
-    'Desarrollo fullstack',
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Astro',
-    'Cloudflare Workers',
-  ],
+  knowsAbout: ['Matemáticas aplicadas', 'Álgebra lineal', 'Modelado de problemas', 'Desarrollo de software'],
 };
 ---
 
 <!DOCTYPE html>
-<html lang={lang} class="bg-night-900">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#070818" />
     <script is:inline>
-      try {
-        var t = localStorage.getItem('sc-theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme = localStorage.getItem('sc-theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
-        document.documentElement.dataset.theme = t;
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', t === 'light' ? '#F2F3FA' : '#070818');
-      } catch (e) {}
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#d9ddef' : '#070818';
+        // Sin JS o con movimiento reducido el texto se ve directamente en su estado final
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+      })();
     </script>
 
     <title>{title}</title>
@@ -91,16 +88,16 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sergio Cruz — De la matriz a la interfaz" />
+    <meta property="og:image:alt" content={text.meta.ogAlt} />
     <meta property="og:locale" content={text.meta.ogLocale} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${site.url}/og.png`} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -108,62 +105,58 @@ const schema = {
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/Inter-600-normal-latin.woff2"
+      href="/fonts/InstrumentSans-variable-latin.woff2"
       crossorigin
     />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/Inter-400-normal-latin.woff2"
+      href="/fonts/InstrumentSerif-400-italic-latin.woff2"
       crossorigin
     />
-
-    <script is:inline>
-      document.documentElement.classList.add('js');
-    </script>
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </head>
 
-  <body class="flex min-h-screen flex-col bg-night-900 text-paper">
-    <a
-      href="#contenido"
-      class="sr-only z-[90] rounded-full bg-grape-dark px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white shadow-glow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-    >
-      {text.nav.skip}
-    </a>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="vortex"><canvas></canvas><canvas></canvas></div>
+    </div>
+    <a class="skip" href="#contenido">{text.nav.skip}</a>
 
-    <BackgroundField />
+    <Header lang={lang} alternate={paths?.[otherLang(lang)] ?? homePath(otherLang(lang))} />
 
-    <Header lang={lang} alternate={paths?.[lang === 'es' ? 'en' : 'es']} />
-
-    <main id="contenido" class="relative z-10 flex-1">
+    <main id="contenido">
       <slot />
     </main>
 
-    <Footer lang={lang} />
+    <script>
+      import { mountVortex } from '../scripts/vortex';
 
-    <script is:inline>
-      (() => {
-        const elements = document.querySelectorAll('.reveal');
-        if (!('IntersectionObserver' in window)) {
-          elements.forEach((el) => el.classList.add('is-visible'));
-          return;
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -70px 0px', threshold: 0 },
-        );
-        elements.forEach((el) => observer.observe(el));
-      })();
+      const root = document.documentElement;
+      mountVortex(document.querySelector<HTMLElement>('.vortex')!);
+
+      // Titulares: entran al aparecer
+      const seen = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            seen.unobserve(entry.target);
+          }),
+        { threshold: 0.3 },
+      );
+      document.querySelectorAll('.words').forEach((title) => seen.observe(title));
+
+      document.querySelector('.theme')!.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = theme === 'light' ? '#d9ddef' : '#070818';
+        try {
+          localStorage.setItem('sc-theme', theme);
+        } catch {}
+      });
     </script>
 
     <Analytics />

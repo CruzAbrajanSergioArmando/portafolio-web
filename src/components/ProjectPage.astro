@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCover from './ProjectCover.astro';
+import Words from './Words.astro';
+import { getProjects } from '../data/projects';
+import { homePath, projectPath, useText, type Lang } from '../i18n';
+
+// La misma plantilla para todos los proyectos: el contenido vive en src/data/projects.ts
+const { lang, slug } = Astro.props as { lang: Lang; slug: string };
+const t = useText(lang).project;
+const projects = getProjects(lang);
+const position = projects.findIndex((item) => item.slug === slug);
+const project = projects[position];
+const next = projects[(position + 1) % projects.length];
+const home = homePath(lang);
+const facts = [
+  [t.type, project.category],
+  [t.role, project.role],
+  [t.year, project.year],
+  [t.stack, project.stack.join(', ')],
+];
+// La última palabra del título va en cursiva
+const title = project.title.replace(/\S+$/, '*$&*');
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${project.title} — Sergio Cruz`}
+  description={project.summary}
+  paths={{ es: projectPath('es', slug), en: projectPath('en', slug) }}
+>
+  <article class="case">
+    <a class="back" href={`${home}#proyectos`}><span aria-hidden="true">←</span> {t.back}</a>
+    <h1 class="words"><Words text={title} /></h1>
+    <p class="lead">{project.summary}</p>
+
+    <div class="shot" style={`view-transition-name:cover-${slug}`}>
+      <ProjectCover project={project} sizes="100vw" eager />
+    </div>
+
+    <div class="case-body">
+      <div>
+        <section>
+          <h2>{t.challenge}</h2>
+          <p>{project.caseStudy.challenge}</p>
+        </section>
+        <section>
+          <h2>{t.solution}</h2>
+          <p>{project.caseStudy.solution}</p>
+        </section>
+        <section>
+          <h2>{t.highlights}</h2>
+          <ul>
+            {project.caseStudy.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <aside class="card">
+        <dl>
+          {facts.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {project.links.length > 0 && (
+          <div class="actions">
+            {project.links.map(({ href, kind, label }) => (
+              <a class={kind === 'live' ? 'button' : 'text-link'} href={href} target="_blank" rel="noopener noreferrer">
+                {kind === 'code' ? t.repo : label}
+              </a>
+            ))}
+          </div>
+        )}
+        {project.note && <p class="note">{project.note}</p>}
+      </aside>
+    </div>
+
+    <div class="ask">
+      <div>
+        <h2>{t.ctaTitle}</h2>
+        <p>{t.ctaBody}</p>
+      </div>
+      <a class="button" href={`${home}#contacto`}>{t.cta}</a>
+    </div>
+
+    <a class="next" href={projectPath(lang, next.slug)}>
+      <span class="note">{t.next}</span>
+      <h2>{next.title} <span aria-hidden="true">→</span></h2>
+    </a>
+  </article>
+</BaseLayout>

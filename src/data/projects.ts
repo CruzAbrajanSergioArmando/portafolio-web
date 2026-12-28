@@ -7,27 +7,14 @@ export type ProjectLink = {
   kind: 'live' | 'code';
 };
 
-export type ProjectMedia =
-  | {
-      kind: 'image';
-      src: string;
-      srcSet?: string;
-      width?: number;
-      height?: number;
-      alt: string;
-      label: string;
-    }
-  | {
-      kind: 'code';
-      label: string;
-      language: string;
-      lines: string[];
-      footer: string[];
-    }
-  | {
-      kind: 'diagram';
-      label: string;
-    };
+// Captura del proyecto. Sin ella, ProjectCover genera una figura.
+export type ProjectImage = {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+  alt: string;
+};
 
 export type Project = {
   slug: string;
@@ -41,7 +28,7 @@ export type Project = {
   stack: string[];
   links: ProjectLink[];
   note?: string;
-  media: ProjectMedia;
+  image?: ProjectImage;
   caseStudy: {
     challenge: string;
     solution: string;
@@ -60,30 +47,20 @@ const projects: Project[] = [
     tagline:
       'Un bot de WhatsApp que convierte mensajes sueltos en pedidos validados y consultables.',
     summary:
-      'Bot para una panadería que recibe pedidos por WhatsApp, extrae los datos con IA, los valida en código y los guarda en una base serverless. El personal consulta y cancela pedidos sin salir del chat.',
-    stack: [
-      'Cloudflare Workers',
-      'D1 / SQLite',
-      'WhatsApp Cloud API',
-      'Gemini',
-      'Wrangler',
-    ],
+      'Bot para una panadería que recibe pedidos por WhatsApp, extrae los datos con IA, comprueba que estén completos y los deja listos para consultar. El personal trabaja sin salir del chat.',
+    stack: ['WhatsApp', 'Serverless'],
     links: [],
     note: 'Proyecto privado en producción. El código no es público.',
-    media: {
-      kind: 'diagram',
-      label: 'pedidos-bot / flujo',
-    },
     caseStudy: {
       challenge:
         'Los pedidos llegaban por WhatsApp y se perdían entre conversaciones. El personal —sin otra app ni capacitación técnica— necesitaba consultarlos por día de entrega y detectar errores antes de confirmar.',
       solution:
-        'Un Worker recibe el webhook de WhatsApp Cloud API, verifica la firma, deduplica mensajes y usa IA solo para extraer datos estructurados. La validación, los permisos y la máquina de estados viven en código; el pedido se guarda en D1 únicamente después de una confirmación explícita.',
+        'Convertí la conversación en un modelo claro: qué datos necesita un pedido, qué reglas debe cumplir y en qué orden se resuelve. La IA entiende el mensaje, el código comprueba cada dato y nada se guarda hasta que el cliente lo confirma.',
       highlights: [
-        'Separación estricta: la IA extrae, el código valida. Nunca al revés.',
-        'Roles por número: el personal consulta y cancela; cada cliente solo ve lo suyo.',
-        'Fechas relativas, anticipación mínima y catálogo validados de forma determinista.',
-        'Serverless de punta a punta: Cloudflare Workers, D1 y control de costos de mensajes.',
+        'La IA propone, el código valida. Nunca al revés.',
+        'Cada persona ve solo lo que le corresponde.',
+        'Las fechas, la anticipación y el catálogo siguen reglas exactas, no interpretaciones.',
+        'Un solo lugar para todo: el chat que el personal ya usaba.',
       ],
     },
   },
@@ -107,15 +84,13 @@ const projects: Project[] = [
       },
     ],
     note: 'Proyecto de cliente. Código privado; disponible para revisión en entrevista.',
-    media: {
-      kind: 'image',
+    image: {
       src: '/proyectos/gabigurumis-1024.webp',
       srcSet:
         '/proyectos/gabigurumis-640.webp 640w, /proyectos/gabigurumis-1024.webp 1024w, /proyectos/gabigurumis-1600.webp 1600w',
       width: 1600,
       height: 1067,
       alt: 'Página de inicio de Gabigurumis con hero crema, tipografía editorial y una conejita de amigurumi.',
-      label: 'gabigurumis / inicio',
     },
     caseStudy: {
       challenge:
@@ -150,28 +125,6 @@ const projects: Project[] = [
         kind: 'code',
       },
     ],
-    media: {
-      kind: 'code',
-      label: 'snake-pro / bucle de juego',
-      language: 'TypeScript',
-      lines: [
-        'type Dir = { x: number; y: number };',
-        '',
-        'function loop(now: number) {',
-        '  const dt = now - last;',
-        '  accumulator += dt;',
-        '',
-        '  while (accumulator >= TICK) {',
-        '    snake = step(snake, dir);',
-        '    accumulator -= TICK;',
-        '  }',
-        '',
-        '  draw(ctx, snake);',
-        '  requestAnimationFrame(loop);',
-        '}',
-      ],
-      footer: ['Canvas 2D', 'requestAnimationFrame', '60 fps'],
-    },
     caseStudy: {
       challenge:
         'Reinterpretar un clásico sin perder su esencia y con una estética limpia que funcionara igual de bien con teclado que con gestos táctiles.',
@@ -190,13 +143,11 @@ const projects: Project[] = [
 export function getProjects(lang: Lang): Project[] {
   if (lang === 'es') return projects;
   return projects.map((project) => {
-    const { mediaLabel, mediaAlt, linkLabels, ...text } = projectsEn[project.slug];
-    const media = { ...project.media, label: mediaLabel };
-    if (media.kind === 'image' && mediaAlt) media.alt = mediaAlt;
+    const { imageAlt, linkLabels, ...text } = projectsEn[project.slug];
     return {
       ...project,
       ...text,
-      media,
+      image: project.image && { ...project.image, alt: imageAlt ?? project.image.alt },
       links: project.links.map((link, i) => ({ ...link, label: linkLabels[i] })),
     };
   });
