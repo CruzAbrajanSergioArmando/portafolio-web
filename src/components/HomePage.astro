@@ -1,19 +1,217 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from './sections/Hero.astro';
-import Projects from './sections/Projects.astro';
-import Stack from './sections/Stack.astro';
-import About from './sections/About.astro';
-import Contact from './sections/Contact.astro';
-import { homePath, type Lang } from '../i18n';
+import Words from './Words.astro';
+import ProjectCover from './ProjectCover.astro';
+import Arrow from './Arrow.astro';
+import { site } from '../config/site';
+import { getProjects } from '../data/projects';
+import { stack } from '../data/stack';
+import { homePath, projectPath, useText, type Lang } from '../i18n';
 
 const { lang } = Astro.props as { lang: Lang };
+const t = useText(lang);
+const projects = getProjects(lang);
+const cv = site.cv[lang];
+const [mailUser, mailHost] = site.email.split('@');
+const socials = [
+  { name: 'GitHub', href: site.github, handle: ['github.com/', 'CruzAbrajanSergioArmando'] },
+  { name: 'LinkedIn', href: site.linkedin, handle: ['in/', 'sergio-armando-cruz-abraján'] },
+];
 ---
 
 <BaseLayout lang={lang} paths={{ es: homePath('es'), en: homePath('en') }}>
-  <Hero lang={lang} />
-  <Projects lang={lang} />
-  <Stack lang={lang} />
-  <About lang={lang} />
-  <Contact lang={lang} />
+  <section class="hero" id="inicio">
+    <div class="pitch">
+      <h1 class="words"><Words text={t.hero.title} /></h1>
+      <p class="intro" set:html={t.hero.intro} />
+      <div class="actions">
+        <a class="button" href="#proyectos">{t.hero.projects}</a>
+        <a class="text-link" href="#contacto">{t.hero.contact}</a>
+        {cv && <a class="text-link" href={cv} download>{t.hero.cv}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="metodo">
+    <h2 class="words"><Words text={t.method.title} /></h2>
+    <ul>
+      {t.method.items.map(({ verb, text, slug, proof }) => (
+        <li>
+          <h3>{verb}</h3>
+          <p>{text}</p>
+          <p class="proof">
+            <a href={projectPath(lang, slug)}>{projects.find((project) => project.slug === slug)?.title}</a>: {proof}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="work" id="proyectos">
+    <div class="work-head">
+      <div>
+        <h2 class="words"><Words text={t.projects.title} /></h2>
+        <p class="lead">{t.projects.lead}</p>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+
+    <div class="index">
+      <ul>
+        {projects.map((project, i) => (
+          <li class:list={['item', i === 0 && 'on']} data-project={project.slug}>
+            <a href={projectPath(lang, project.slug)}>
+              <h3><span>{project.title}</span></h3>
+              <p>{project.tagline}</p>
+              <span class="facts">
+                <span>{project.category}</span>
+                <span>{project.role}</span>
+                <span>{project.year}</span>
+              </span>
+              <span class="open">{t.projects.open} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="covers">
+        <div>
+          {projects.map((project, i) => (
+            <div class:list={['cover', i === 0 && 'on']} data-cover={project.slug} style={`--vt:cover-${project.slug}`}>
+              <ProjectCover project={project} sizes="(min-width: 1000px) 45vw, 1px" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="sobre-mi">
+    <div class="about-text">
+      <h2 class="lit"><Words text={t.about.title} /></h2>
+      <p>{t.about.text}</p>
+    </div>
+    <div class="card">
+      <img src="/profile-700.webp" srcset="/profile-420.webp 420w, /profile-700.webp 700w" sizes="320px" alt={t.about.portrait} loading="lazy" decoding="async" />
+      <dl>
+        {t.about.rows.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="tools" aria-label={t.stack.label}>
+    <dl>
+      {stack.map((items, i) => (
+        <div>
+          <dt>{t.stack.groups[i]}</dt>
+          <dd>{items.map((item) => (item === 'aiApis' ? t.stack.aiApis : item)).join(', ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="contact" id="contacto">
+    <canvas class="stream" aria-hidden="true"></canvas>
+    <div>
+      <h2 class="words"><Words text={t.contact.title} /></h2>
+      <p class="lead">{t.contact.lead}</p>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>{t.contact.card}</h3>
+          <p>{t.contact.note}</p>
+        </div>
+        <a class="cell mail-cell" href={`mailto:${site.email}`} aria-label={t.contact.emailLabel}>
+          <span class="mono">{mailUser}<wbr />@{mailHost}</span>
+          <Arrow />
+        </a>
+        <button class="cell" type="button" data-copy={site.email} data-done={t.contact.copied} data-fail={t.contact.copyError}>{t.contact.copy}</button>
+        {socials.map(({ name, href, handle }) => (
+          <a class="cell social-cell" href={href} target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>{name}</strong>
+              <span class="mono">{handle[0]}<wbr />{handle[1]}</span>
+            </span>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  import { mountMatrix } from '../scripts/matrix';
+  import { mountStream } from '../scripts/stream';
+  import { clamp } from '../scripts/vortex';
+
+  const root = document.documentElement;
+  const motion = root.classList.contains('motion');
+
+  // La matriz avanza con el scroll: termina de armarse al centrarse en pantalla
+  const matrix = document.querySelector<HTMLCanvasElement>('.work-head canvas')!;
+  mountMatrix(matrix, () => {
+    const box = matrix.getBoundingClientRect();
+    return clamp((innerHeight - box.top) / (innerHeight * 0.5 + box.height * 0.5));
+  });
+  mountStream(document.querySelector<HTMLCanvasElement>('.stream')!);
+
+  // El velo baja la intensidad del fondo al dejar la portada
+  const dim = () => root.style.setProperty('--veil', String(clamp(scrollY / (innerHeight * 0.75))));
+  addEventListener('scroll', dim, { passive: true });
+  dim();
+
+  // Frase del perfil: se ilumina palabra a palabra con el scroll
+  const lit = document.querySelector<HTMLElement>('.lit')!;
+  if (motion) {
+    const total = lit.querySelectorAll('.w').length;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const box = lit.getBoundingClientRect();
+      const p = clamp((innerHeight * 0.88 - box.top) / (innerHeight * 0.38 + box.height * 0.5));
+      lit.style.setProperty('--lit', String(p * (total + 4)));
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+  }
+
+  // Lista de proyectos: el activo es el que pasa por el centro, o el señalado
+  const items = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const covers = [...document.querySelectorAll<HTMLElement>('[data-cover]')];
+  const activate = (slug: string) => {
+    items.forEach((item) => item.classList.toggle('on', item.dataset.project === slug));
+    covers.forEach((cover) => cover.classList.toggle('on', cover.dataset.cover === slug));
+  };
+  const center = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.isIntersecting && activate((entry.target as HTMLElement).dataset.project!)),
+    { rootMargin: '-50% 0px -50% 0px' },
+  );
+  items.forEach((item) => {
+    center.observe(item);
+    item.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && activate(item.dataset.project!));
+    item.addEventListener('focusin', () => activate(item.dataset.project!));
+  });
+
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const label = copy.textContent;
+  copy.setAttribute('aria-live', 'polite');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy!);
+      copy.textContent = copy.dataset.done!;
+    } catch {
+      copy.textContent = copy.dataset.fail!;
+    }
+    setTimeout(() => (copy.textContent = label), 2000);
+  });
+</script>

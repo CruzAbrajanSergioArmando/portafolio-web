@@ -1,8 +1,7 @@
 import type { Project } from './projects';
 
 type Translation = Pick<Project, 'category' | 'role' | 'tagline' | 'summary' | 'note' | 'caseStudy'> & {
-  mediaLabel: string;
-  mediaAlt?: string;
+  imageAlt?: string;
   linkLabels: string[];
 };
 
@@ -12,20 +11,19 @@ export const projectsEn: Record<string, Translation> = {
     role: 'Architecture and development',
     tagline: 'A WhatsApp bot that turns loose messages into validated orders staff can look up.',
     summary:
-      'A bot for a bakery that receives orders on WhatsApp, extracts the data with AI, validates it in code and stores it in a serverless database. Staff look up and cancel orders without leaving the chat.',
+      'A bot for a bakery that receives orders on WhatsApp, extracts the data with AI, checks that nothing is missing and has it ready to look up. Staff never have to leave the chat.',
     note: 'Private project in production. The code is not public.',
-    mediaLabel: 'pedidos-bot / flow',
     linkLabels: [],
     caseStudy: {
       challenge:
         'Orders arrived on WhatsApp and got lost between conversations. The staff, with no other app and no technical training, needed to look them up by delivery date and catch mistakes before confirming.',
       solution:
-        'A Worker receives the WhatsApp Cloud API webhook, verifies the signature, removes duplicate messages and uses AI only to extract structured data. Validation, permissions and the state machine live in code, and an order is stored in D1 only after an explicit confirmation.',
+        'I turned the conversation into a clear model: what data an order needs, which rules it must follow and in what order it gets resolved. AI understands the message, code checks every detail, and nothing is saved until the customer confirms it.',
       highlights: [
-        'Strict separation: AI extracts, code validates. Never the other way around.',
-        'Roles by phone number: staff look up and cancel orders; each customer sees only their own.',
-        'Relative dates, minimum notice and catalog items are validated deterministically.',
-        'Serverless end to end: Cloudflare Workers, D1 and message cost control.',
+        'AI proposes, code validates. Never the other way around.',
+        'Each person sees only what concerns them.',
+        'Dates, minimum notice and catalog items follow exact rules, not interpretations.',
+        'One place for everything: the chat the staff already used.',
       ],
     },
   },
@@ -36,8 +34,7 @@ export const projectsEn: Record<string, Translation> = {
     summary:
       'A full redesign and shopping cart for a crochet workshop. Customers build the order in the browser, it is saved between visits, and it is sent as a tidy WhatsApp message.',
     note: 'Client project. Private code, available for review in an interview.',
-    mediaLabel: 'gabigurumis / home',
-    mediaAlt:
+    imageAlt:
       'Gabigurumis home page with a cream hero, editorial typography and an amigurumi bunny.',
     linkLabels: ['Workshop Instagram'],
     caseStudy: {
@@ -59,7 +56,6 @@ export const projectsEn: Record<string, Translation> = {
     tagline: 'The classic Snake, reduced to its essentials: a board, light and a well-built game loop.',
     summary:
       'A minimalist take on the snake game with the Canvas API, a fixed time step loop, and keyboard and touch controls. No game libraries: just React, TypeScript and the math of movement.',
-    mediaLabel: 'snake-pro / game loop',
     linkLabels: ['Live demo', 'Code'],
     caseStudy: {
       challenge:

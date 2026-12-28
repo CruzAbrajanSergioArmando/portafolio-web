@@ -1,0 +1,24 @@
+---
+import { homePath, otherLang, useText, type Lang } from '../i18n';
+
+const { lang, alternate } = Astro.props as { lang: Lang; alternate: string };
+const t = useText(lang).nav;
+const home = homePath(lang);
+const other = otherLang(lang);
+---
+
+<header class="bar">
+  <a class="brand" href={home} aria-label={t.home}><span class="logo" aria-hidden="true">∫</span>Sergio <em>Cruz</em></a>
+  <nav aria-label={t.main}>
+    <a href={`${home}#proyectos`}>{t.projects}</a>
+    <a class="wide" href={`${home}#sobre-mi`}>{t.about}</a>
+    <a class="cta" href={`${home}#contacto`}>{t.contact}</a>
+    <a class="lang" href={alternate} hreflang={other} lang={other} aria-label={t.language}>{other.toUpperCase()}</a>
+    <button class="theme" type="button" aria-label={t.theme}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+      </svg>
+    </button>
+  </nav>
+</header>

@@ -1,10 +1,10 @@
 ---
 // Portada estándar de un proyecto: su captura si la tiene; si no, una figura
 // (la misma matriz aplicada k veces) cuyos parámetros salen del slug.
-import type { Project } from '../../data/projects';
+import type { Project } from '../data/projects';
 
-const { project } = Astro.props as { project: Project };
-const { media, slug } = project;
+const { project, sizes, eager = false } = Astro.props as { project: Project; sizes: string; eager?: boolean };
+const { image, slug } = project;
 
 let hash = 2166136261;
 for (const char of slug) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
@@ -29,8 +29,17 @@ const steps = Array.from({ length: 46 }, (_, k) => {
 ---
 
 {
-  media.kind === 'image' ? (
-    <img src={media.src} srcset={media.srcSet} sizes="(min-width: 1000px) 45vw, 1px" width={media.width} height={media.height} alt={media.alt} loading="lazy" decoding="async" />
+  image ? (
+    <img
+      src={image.src}
+      srcset={image.srcSet}
+      sizes={sizes}
+      width={image.width}
+      height={image.height}
+      alt={image.alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
   ) : (
     <svg viewBox="-450 -300 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {steps.map((transform) =>
